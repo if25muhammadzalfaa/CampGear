@@ -1,13 +1,13 @@
 <div align="center">
 
-<img src="public/assets/img/kemah.png" alt="CampGear" width="280">
+<img src="public/assets/img/kemah.png" alt="CampGear" width="350">
 
 # CampGear
 
-### Sistem Informasi Penyewaan Perlengkapan Camping Berbasis Web
+### Sistem Informasi Penyewaan Peralatan Camping Berbasis Web
 
 ![PHP](https://img.shields.io/badge/PHP-8.4-777BB4?style=for-the-badge&logo=php&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-Database-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
@@ -33,50 +33,47 @@ Sewa perlengkapan camping untuk perjalanan berikutnya.
 - [Struktur Database](#struktur-database)
 - [Alur Penyewaan](#alur-penyewaan)
 - [Aturan Penyewaan](#aturan-penyewaan)
-- [Instalasi di Laragon](#instalasi-di-laragon)
-- [Konfigurasi Email](#konfigurasi-email)
+- [Instalasi](#instalasi)
 - [Akses Aplikasi](#akses-aplikasi)
 - [Keamanan](#keamanan)
 - [Konfigurasi Hosting](#konfigurasi-hosting)
-- [Pengujian](#pengujian)
 - [Informasi Project](#informasi-project)
 
 ---
 
 ## Tentang Aplikasi
 
-**CampGear** merupakan aplikasi penyewaan perlengkapan camping
-berbasis web yang membantu pelanggan mencari, memilih, dan
-menyewa perlengkapan kegiatan luar ruangan.
+**CampGear** merupakan aplikasi penyewaan peralatan camping
+berbasis web yang dikembangkan untuk mempermudah pelanggan dalam
+mencari, memilih, dan menyewa perlengkapan kegiatan luar ruangan.
 
-Aplikasi menyediakan informasi ketersediaan alat berdasarkan
-tanggal penyewaan, perhitungan biaya otomatis, verifikasi
-identitas, pembayaran QRIS, serta pemantauan status pesanan.
+Aplikasi ini menyediakan informasi ketersediaan alat berdasarkan
+tanggal penyewaan, perhitungan biaya otomatis, pengelolaan transaksi,
+verifikasi identitas, pembayaran QRIS, serta pemantauan status pesanan.
 
 CampGear dikembangkan menggunakan PHP Native dengan menerapkan
 konsep Pemrograman Berorientasi Objek (PBO) tanpa menggunakan
 framework PHP.
 
-Aplikasi memiliki dua role pengguna utama.
+Aplikasi memiliki dua peran pengguna utama.
 
-| Role | Keterangan |
+| Pengguna | Hak Akses |
 |---|---|
-| Admin | Mengelola inventaris, stok, pembayaran, verifikasi identitas, dan transaksi penyewaan |
+| Admin | Mengelola perlengkapan, stok, pembayaran, dan transaksi penyewaan |
 | Pelanggan | Mencari perlengkapan, melakukan penyewaan, dan mengelola pesanan pribadi |
 
 ---
 
 ## Tujuan Aplikasi
 
-- Mempermudah proses penyewaan perlengkapan camping.
+- Mempermudah proses penyewaan peralatan camping.
 - Menyediakan informasi ketersediaan alat berdasarkan tanggal sewa.
 - Membantu pelanggan mengetahui estimasi biaya penyewaan.
-- Mempermudah admin dalam mengelola inventaris.
-- Mengurangi kesalahan perhitungan biaya penyewaan.
-- Mengelola transaksi dan riwayat penyewaan secara terstruktur.
+- Mempermudah admin dalam mengelola inventaris dan transaksi.
+- Mengurangi kesalahan dalam perhitungan biaya penyewaan.
+- Mengelola riwayat transaksi secara terstruktur.
 - Mendukung proses verifikasi identitas pelanggan.
-- Menyediakan pemulihan kata sandi melalui email.
-- Menerapkan konsep Pemrograman Berorientasi Objek.
+- Menerapkan konsep Pemrograman Berorientasi Objek dalam pengembangan aplikasi.
 
 ---
 
@@ -88,23 +85,23 @@ Aplikasi memiliki dua role pengguna utama.
 |---:|---|---|
 | 1 | Registrasi | Membuat akun pelanggan |
 | 2 | Login | Masuk menggunakan email dan kata sandi |
-| 3 | Lupa Kata Sandi | Mengirim tautan pemulihan melalui email |
-| 4 | Reset Kata Sandi | Membuat kata sandi baru melalui tautan pemulihan |
-| 5 | Katalog | Menampilkan perlengkapan camping |
-| 6 | Pencarian | Mencari alat berdasarkan kata kunci |
-| 7 | Filter Kategori | Menampilkan alat berdasarkan kategori |
-| 8 | Filter Harga | Menentukan batas minimum dan maksimum harga |
-| 9 | Pengurutan | Mengurutkan alat berdasarkan nama, harga, dan popularitas |
-| 10 | Detail Alat | Melihat foto, deskripsi, harga, dan stok |
+| 3 | Lupa Kata Sandi | Mengatur ulang kata sandi melalui email |
+| 4 | Katalog | Menampilkan daftar perlengkapan camping |
+| 5 | Pencarian | Mencari alat berdasarkan kata kunci |
+| 6 | Filter Kategori | Menampilkan alat berdasarkan kategori |
+| 7 | Filter Harga | Menentukan batas minimum dan maksimum harga |
+| 8 | Filter Ketersediaan | Memeriksa stok berdasarkan tanggal penyewaan |
+| 9 | Pengurutan | Mengurutkan alat berdasarkan nama, harga, stok, dan popularitas |
+| 10 | Detail Alat | Melihat foto, deskripsi, harga, dan ketersediaan stok |
 | 11 | Favorit | Menyimpan dan menghapus alat favorit |
-| 12 | Penyewaan | Memilih alat, jumlah unit, dan tanggal sewa |
+| 12 | Penyewaan | Memilih alat, jumlah unit, dan tanggal penyewaan |
 | 13 | Perhitungan Biaya | Menghitung estimasi biaya secara otomatis |
 | 14 | Verifikasi Identitas | Mengambil foto identitas dan selfie melalui kamera |
-| 15 | Kesepakatan Pengambilan | Menyetujui ketentuan penyewaan |
-| 16 | Pembayaran QRIS | Melihat informasi pembayaran dan kode QRIS |
-| 17 | Konfirmasi Pembayaran | Menghubungi admin melalui WhatsApp |
+| 15 | Kesepakatan Pengambilan | Menyetujui ketentuan pengambilan alat |
+| 16 | Pembayaran QRIS | Melihat informasi dan kode QRIS pembayaran |
+| 17 | Konfirmasi Pembayaran | Mengirim bukti pembayaran melalui WhatsApp |
 | 18 | Riwayat Pesanan | Melihat transaksi dan status penyewaan |
-| 19 | Edit Pesanan | Mengubah pesanan sesuai ketentuan |
+| 19 | Edit Pesanan | Mengubah pesanan yang memenuhi ketentuan |
 | 20 | Pembatalan Pesanan | Membatalkan pesanan sesuai ketentuan |
 | 21 | Profil Pelanggan | Melihat informasi akun dan statistik pesanan |
 | 22 | Edit Profil | Mengubah nama lengkap dan nomor HP |
@@ -122,22 +119,21 @@ Aplikasi memiliki dua role pengguna utama.
 | 5 | Edit Stok | Memperbarui jumlah stok barang |
 | 6 | Edit Deskripsi | Memperbarui informasi barang |
 | 7 | Ganti Foto | Mengunggah dan mengganti foto barang |
-| 8 | Kategori Barang | Menambahkan kategori saat membuat barang |
+| 8 | Kategori Barang | Menambahkan kategori saat membuat barang baru |
 | 9 | Nonaktifkan Barang | Menyembunyikan barang dari katalog |
 | 10 | Aktifkan Barang | Menampilkan kembali barang di katalog |
 | 11 | Pencarian dan Filter | Mencari barang berdasarkan nama dan kategori |
-| 12 | Lihat Katalog | Membuka tampilan katalog pelanggan |
-| 13 | Pesanan Masuk | Melihat daftar transaksi pelanggan |
-| 14 | Detail Pesanan | Memeriksa rincian alat dan biaya |
-| 15 | Verifikasi Identitas | Memeriksa foto identitas dan selfie secara manual |
-| 16 | Verifikasi Pembayaran | Memeriksa penerimaan pembayaran secara manual |
-| 17 | Konfirmasi Pesanan | Menyetujui permintaan penyewaan |
-| 18 | Pengambilan Alat | Mencatat alat yang telah diambil |
-| 19 | Pengembalian Alat | Mencatat pengembalian perlengkapan |
-| 20 | Perhitungan Denda | Menghitung denda keterlambatan |
-| 21 | Pembatalan Pesanan | Membatalkan pesanan sesuai ketentuan |
-| 22 | Pesanan Tidak Diambil | Menutup pesanan yang melewati periode pengambilan |
-| 23 | Logout | Keluar dari panel administrasi |
+| 12 | Pesanan Masuk | Melihat daftar transaksi pelanggan |
+| 13 | Detail Pesanan | Memeriksa rincian alat dan biaya penyewaan |
+| 14 | Verifikasi Identitas | Memeriksa foto identitas dan selfie secara manual |
+| 15 | Verifikasi Pembayaran | Memeriksa penerimaan pembayaran QRIS |
+| 16 | Konfirmasi Pesanan | Menyetujui permintaan penyewaan |
+| 17 | Pengambilan Alat | Mencatat alat yang sudah diambil pelanggan |
+| 18 | Pengembalian Alat | Mencatat pengembalian perlengkapan |
+| 19 | Perhitungan Denda | Menghitung denda keterlambatan secara otomatis |
+| 20 | Pembatalan Pesanan | Membatalkan pesanan sesuai ketentuan |
+| 21 | Pesanan Tidak Diambil | Menutup pesanan yang melewati periode pengambilan |
+| 22 | Logout | Keluar dari panel administrasi |
 
 ---
 
@@ -151,36 +147,23 @@ Aplikasi memiliki dua role pengguna utama.
 | CSS3 | Desain dan tampilan antarmuka |
 | JavaScript | Interaksi pengguna dan akses kamera |
 | PDO | Koneksi dan pengolahan database |
+| PHPMailer | Pengiriman email pemulihan kata sandi |
+| SMTP | Layanan pengiriman email |
+| Composer | Pengelolaan dependensi PHP |
 | Apache | Web server |
 | Laragon | Lingkungan pengembangan lokal |
 | phpMyAdmin | Pengelolaan database |
-| Composer | Pengelolaan dependensi PHP |
-| PHPMailer | Pengiriman email pemulihan kata sandi |
-| SMTP Gmail | Layanan pengiriman email |
 | Visual Studio Code | Editor source code |
 | Git | Pengelolaan versi source code |
 | GitHub | Penyimpanan repository project |
-
-### Dependensi
-
-CampGear menggunakan PHPMailer sebagai library pengiriman email.
-
-| Library | Versi yang digunakan | Fungsi |
-|---|---|---|
-| PHPMailer | 7.5.0 | Mengirim email melalui SMTP |
-
-Dependensi dikelola menggunakan Composer melalui file
-`composer.json` dan `composer.lock`.
-
-CampGear tetap menggunakan PHP Native dengan implementasi PBO
-tanpa framework PHP.
 
 ---
 
 ## Implementasi PBO
 
 CampGear menerapkan konsep Object-Oriented Programming (OOP)
-untuk mengelola struktur data dan logika bisnis penyewaan.
+atau Pemrograman Berorientasi Objek (PBO) dalam pengelolaan
+data dan proses bisnis penyewaan.
 
 ### 1. Class dan Object
 
@@ -196,18 +179,20 @@ merepresentasikan entitas dalam aplikasi.
 | `Tenda` | Mengelola aturan biaya penyewaan tenda |
 | `AlatUmum` | Mengelola biaya penyewaan alat umum |
 | `PeralatanMasak` | Mengelola biaya penyewaan alat masak |
-| `Transaksi` | Mengelola data transaksi penyewaan |
+| `Transaksi` | Mengelola transaksi penyewaan |
 | `DetailTransaksi` | Mengelola rincian barang dalam transaksi |
+| `Database` | Mengelola koneksi database |
+| `SewaService` | Mengelola proses pembuatan pesanan |
 
 ### 2. Encapsulation
 
-Encapsulation diterapkan dengan membatasi akses langsung
-terhadap atribut objek menggunakan access modifier `private`
-dan `protected`.
+Encapsulation diterapkan dengan membatasi akses langsung terhadap
+atribut objek menggunakan access modifier `private` dan `protected`.
 
-Atribut objek diakses melalui method yang telah disediakan.
+Atribut objek diakses dan diperbarui melalui method yang telah
+disediakan.
 
-Beberapa method yang digunakan meliputi:
+Contoh method yang digunakan:
 
 - `getNama()`
 - `getEmail()`
@@ -215,11 +200,12 @@ Beberapa method yang digunakan meliputi:
 - `getHargaPerHari()`
 - `getStokTotal()`
 - `setNama()`
+- `setEmail()`
 - `setNoHp()`
 - `setHargaPerHari()`
 - `setStokTotal()`
 
-Contoh implementasi dapat dilihat pada file berikut.
+Lokasi implementasi:
 
 - [User.php](src/Models/User.php)
 - [Pelanggan.php](src/Models/Pelanggan.php)
@@ -228,8 +214,8 @@ Contoh implementasi dapat dilihat pada file berikut.
 
 ### 3. Inheritance
 
-Inheritance digunakan untuk mewariskan atribut dan method dari
-class induk kepada class turunannya.
+Inheritance digunakan untuk mewariskan atribut dan method
+dari class induk kepada class turunannya.
 
 ```mermaid
 classDiagram
@@ -283,60 +269,42 @@ Pelanggan menyewa satu tenda dan satu kompor selama tiga hari.
 | Kompor Portable | Rp15.000 | 3 hari | 1 | Rp50.000 |
 | **Total** | | | | **Rp158.000** |
 
-Perhitungan biaya tenda menggunakan diskon 10%.
+Lokasi implementasi:
 
-```text
-Biaya dasar = Rp40.000 × 3 × 1
-            = Rp120.000
-
-Diskon      = Rp120.000 × 10%
-            = Rp12.000
-
-Subtotal    = Rp108.000
-```
-
-Perhitungan biaya kompor menggunakan biaya kebersihan.
-
-```text
-Biaya dasar       = Rp15.000 × 3 × 1
-                  = Rp45.000
-
-Biaya kebersihan  = Rp5.000
-
-Subtotal          = Rp50.000
-```
+- [Tenda.php](src/Models/Tenda.php)
+- [AlatUmum.php](src/Models/AlatUmum.php)
+- [PeralatanMasak.php](src/Models/PeralatanMasak.php)
 
 ### 5. Abstraction
 
 Abstraction diterapkan melalui abstract class yang menentukan
 struktur dasar dan tanggung jawab class turunannya.
 
-Abstract class yang digunakan meliputi:
+Abstract class yang digunakan:
 
 - `User`
 - `Alat`
 
-Class `Alat` menyediakan abstract method `hitungBiaya()`.
+Class `Alat` menyediakan abstract method `hitungBiaya()` yang
+harus diimplementasikan oleh setiap class turunannya.
 
-Class `User` menyediakan abstract method `getHakAkses()`.
-
-Setiap class turunan memberikan implementasi sesuai dengan
-tanggung jawabnya.
+Class `User` menyediakan abstract method `getHakAkses()` untuk
+menentukan hak akses masing-masing jenis pengguna.
 
 ### 6. Constructor
 
 Constructor digunakan untuk menginisialisasi atribut ketika
 objek pertama kali dibuat.
 
-Penerapannya terdapat pada objek pelanggan, perlengkapan,
-transaksi, repository, dan service.
+Setiap objek pelanggan, alat, dan transaksi memiliki data awal
+yang ditentukan melalui constructor.
 
 ### 7. Method Overriding
 
 Method overriding diterapkan ketika class turunan memberikan
-implementasi khusus terhadap method yang diwarisi.
+implementasi khusus terhadap method yang diwarisi dari class induk.
 
-Contohnya terdapat pada method berikut.
+Contoh penerapan:
 
 - `Tenda::hitungBiaya()`
 - `AlatUmum::hitungBiaya()`
@@ -346,22 +314,24 @@ Contohnya terdapat pada method berikut.
 
 ### 8. Exception Handling
 
-Exception handling digunakan untuk menangani kesalahan
-selama proses aplikasi berlangsung.
+Exception handling digunakan untuk menangani kesalahan selama
+proses aplikasi berlangsung.
 
 Penerapannya meliputi:
 
 - Validasi data pelanggan.
-- Validasi harga dan stok.
+- Validasi harga dan stok barang.
 - Validasi tanggal penyewaan.
-- Validasi ketersediaan barang.
+- Validasi ketersediaan perlengkapan.
 - Validasi foto verifikasi.
 - Penanganan kesalahan database.
-- Rollback apabila transaksi gagal.
+- Pembatalan perubahan database apabila transaksi gagal.
 - Penanganan kesalahan unggahan gambar.
-- Penanganan kesalahan pengiriman email.
 
 ### 9. Repository dan Service
+
+Pemisahan tanggung jawab diterapkan untuk mempermudah
+pengelolaan kode dan pengembangan aplikasi.
 
 | Komponen | Tanggung Jawab |
 |---|---|
@@ -370,39 +340,26 @@ Penerapannya meliputi:
 | Service | Mengelola proses bisnis penyewaan |
 | Algoritma | Menangani perhitungan dan pengolahan data |
 | Public | Menyediakan halaman dan interaksi pengguna |
-| Config | Mengelola konfigurasi koneksi database |
-
-#### Implementasi Repository
-
-| Class | Fungsi |
-|---|---|
-| `AlatRepository` | Mengelola perlengkapan dan ketersediaan stok |
-| `PelangganRepository` | Mengelola akun pelanggan |
-| `TransaksiRepository` | Mengelola data transaksi penyewaan |
-| `FavoritRepository` | Mengelola favorit pelanggan |
-| `ResetPasswordRepository` | Mengelola token pemulihan kata sandi |
-
-#### Implementasi Service
-
-Class `SewaService` bertanggung jawab terhadap proses pembuatan
-pesanan, validasi ketersediaan alat, perhitungan biaya,
-penyimpanan transaksi, dan penyimpanan foto verifikasi.
+| Config | Mengelola konfigurasi database |
 
 ---
 
 ## Implementasi Algoritma
 
+CampGear menggunakan beberapa algoritma untuk mendukung proses
+pencarian, pengurutan, dan perhitungan penyewaan.
+
 | Algoritma | Implementasi | Kompleksitas Waktu |
 |---|---|---|
-| Linear Search | Pencarian nama perlengkapan | O(n) dengan panjang teks terbatas |
+| Linear Search | Pencarian perlengkapan berdasarkan nama | O(n) untuk panjang teks terbatas |
 | Merge Sort | Pengurutan perlengkapan | O(n log n) |
 | Perhitungan Durasi | Menghitung jumlah hari penyewaan | O(1) |
 | Perhitungan Denda | Menghitung biaya keterlambatan | O(1) |
 
 ### Ketersediaan Stok
 
-Ketersediaan alat dihitung berdasarkan jumlah maksimum unit
-yang digunakan secara bersamaan selama periode penyewaan.
+Ketersediaan alat dihitung berdasarkan jumlah unit yang digunakan
+secara bersamaan selama periode penyewaan.
 
 Sistem memperhitungkan pesanan dengan status berikut.
 
@@ -410,11 +367,11 @@ Sistem memperhitungkan pesanan dengan status berikut.
 - `dikonfirmasi`
 - `berjalan`
 
-Barang yang terlambat dikembalikan tetap diperhitungkan sebagai
-barang yang digunakan sampai admin mencatat pengembalian.
+Perlengkapan yang terlambat dikembalikan tetap diperhitungkan
+sebagai unit yang sedang digunakan sampai pengembalian dicatat.
 
-Admin tidak dapat mengurangi stok hingga berada di bawah
-jumlah unit yang dibutuhkan pesanan aktif.
+Admin tidak dapat mengurangi stok hingga berada di bawah jumlah
+unit yang dibutuhkan pesanan aktif.
 
 ### Lokasi Implementasi
 
@@ -426,53 +383,113 @@ jumlah unit yang dibutuhkan pesanan aktif.
 
 ## Struktur Project
 
-| Direktori atau File | Fungsi |
+```text
+campgear/
+│
+├── config/
+│   └── database.php
+│
+├── database/
+│   └── campgear_uji.sql
+│
+├── public/
+│   ├── assets/
+│   │   ├── css/
+│   │   ├── img/
+│   │   └── js/
+│   │
+│   ├── partials/
+│   │   ├── admin.php
+│   │   ├── detail-alat.php
+│   │   ├── footer.php
+│   │   ├── header.php
+│   │   └── panduan.php
+│   │
+│   ├── uploads/
+│   │
+│   ├── admin-alat.php
+│   ├── admin-keluar.php
+│   ├── admin-login.php
+│   ├── admin-pesanan.php
+│   ├── cara-sewa.php
+│   ├── faq.php
+│   ├── index.php
+│   ├── kelola-pesanan.php
+│   ├── lupa-password.php
+│   ├── pelanggan-keluar.php
+│   ├── pelanggan-login.php
+│   ├── pembayaran.php
+│   ├── pesanan-saya.php
+│   ├── profil-saya.php
+│   ├── proses_sewa.php
+│   ├── reset-password.php
+│   ├── sewa.php
+│   ├── sukses.php
+│   └── syarat.php
+│
+├── src/
+│   ├── algoritma/
+│   │   ├── AlgoritmaAlat.php
+│   │   └── KalkulatorSewa.php
+│   │
+│   ├── data/
+│   │   ├── AlatRepository.php
+│   │   ├── FavoritRepository.php
+│   │   ├── PelangganRepository.php
+│   │   ├── ResetPasswordRepository.php
+│   │   └── TransaksiRepository.php
+│   │
+│   ├── Models/
+│   │   ├── Admin.php
+│   │   ├── Alat.php
+│   │   ├── AlatUmum.php
+│   │   ├── DetailTransaksi.php
+│   │   ├── Pelanggan.php
+│   │   ├── PeralatanMasak.php
+│   │   ├── Tenda.php
+│   │   ├── Transaksi.php
+│   │   └── User.php
+│   │
+│   └── proses/
+│       ├── KesepakatanPengambilan.php
+│       ├── PenyimpananFoto.php
+│       ├── sesi_pelanggan.php
+│       └── SewaService.php
+│
+├── .env.example
+├── .gitignore
+├── .htaccess
+├── bootstrap.php
+├── composer.json
+├── composer.lock
+└── README.md
+```
+
+### Keterangan Direktori
+
+| Direktori/File | Fungsi |
 |---|---|
 | `config/` | Konfigurasi koneksi database |
 | `database/` | Struktur database dan data dummy |
-| `public/` | Halaman yang diakses pengguna |
-| `public/assets/css/` | Stylesheet aplikasi |
-| `public/assets/js/` | JavaScript aplikasi |
+| `public/` | Halaman yang diakses melalui browser |
+| `public/assets/css/` | Pengaturan tampilan website |
+| `public/assets/js/` | Interaksi pengguna melalui JavaScript |
 | `public/assets/img/` | Gambar dan aset aplikasi |
 | `public/uploads/` | Penyimpanan foto perlengkapan |
 | `public/partials/` | Komponen tampilan yang digunakan bersama |
 | `src/Models/` | Class dan objek aplikasi |
 | `src/data/` | Repository pengelolaan data |
-| `src/proses/` | Logika bisnis aplikasi |
+| `src/proses/` | Proses bisnis aplikasi |
 | `src/algoritma/` | Algoritma dan perhitungan |
-| `vendor/` | Dependensi yang dihasilkan Composer |
 | `bootstrap.php` | Inisialisasi aplikasi, session, dan autoload |
-| `composer.json` | Daftar dependensi PHP |
-| `composer.lock` | Versi dependensi yang digunakan |
-| `.env` | Konfigurasi privat aplikasi |
 | `.env.example` | Contoh konfigurasi aplikasi |
 | `.gitignore` | Pengaturan file yang dikecualikan dari Git |
-| `.htaccess` | Pengaturan akses Apache |
-| `README.md` | Dokumentasi aplikasi |
+| `.htaccess` | Pengaturan akses pada Apache |
+| `composer.json` | Daftar dependensi PHP |
+| `composer.lock` | Informasi versi dependensi yang digunakan |
 
-### Halaman Utama Aplikasi
-
-| File | Fungsi |
-|---|---|
-| `index.php` | Katalog perlengkapan |
-| `pelanggan-login.php` | Login dan registrasi pelanggan |
-| `pelanggan-keluar.php` | Logout pelanggan |
-| `lupa-password.php` | Permintaan pemulihan kata sandi |
-| `reset-password.php` | Pembuatan kata sandi baru |
-| `profil-saya.php` | Profil pelanggan |
-| `sewa.php` | Formulir penyewaan |
-| `proses_sewa.php` | Pemrosesan pesanan |
-| `sukses.php` | Informasi keberhasilan pemesanan |
-| `pembayaran.php` | Informasi pembayaran QRIS |
-| `pesanan-saya.php` | Riwayat pesanan pelanggan |
-| `kelola-pesanan.php` | Perubahan dan pembatalan pesanan |
-| `admin-login.php` | Login administrator |
-| `admin-alat.php` | Pengelolaan inventaris |
-| `admin-pesanan.php` | Pengelolaan transaksi |
-| `admin-keluar.php` | Logout administrator |
-| `cara-sewa.php` | Panduan penyewaan |
-| `syarat.php` | Ketentuan penyewaan |
-| `faq.php` | Pertanyaan umum |
+Folder `vendor` akan dibuat secara otomatis setelah menjalankan
+perintah `composer install`.
 
 ---
 
@@ -511,43 +528,33 @@ erDiagram
 
 ### File Database
 
-File database instalasi tersedia pada:
+File instalasi database tersedia pada:
 
-[database/campgear_uji.sql](database/campgear_uji.sql)
+**[database/campgear_uji.sql](database/campgear_uji.sql)**
 
-### Data Awal Database
+Gunakan file tersebut untuk instalasi awal aplikasi di lingkungan
+lokal maupun hosting.
 
-| Keterangan | Jumlah |
+### Data Awal
+
+| Data | Jumlah |
 |---|---:|
-| Tabel | 10 |
-| Foreign Key | 10 |
+| Tabel database | 10 |
+| Akun Admin | 1 |
+| Akun Pelanggan | 1 |
 | Kategori | 5 |
 | Jenis perlengkapan | 11 |
 | Total unit perlengkapan | 98 |
-| Akun Admin | 1 |
-| Akun Pelanggan | 1 |
-| Contoh transaksi | 2 |
-| Contoh pembayaran | 1 |
-| Contoh favorit | 1 |
-| Foto verifikasi | 0 |
-| Token reset password | 0 |
+| Transaksi contoh | 2 |
+| Detail transaksi | 3 |
+| Pembayaran contoh | 1 |
+| Data favorit | 1 |
 
-Database instalasi hanya berisi struktur database dan data
-dummy untuk keperluan pengujian.
+Database pengumpulan hanya berisi struktur database dan data dummy.
 
-### Pengelolaan Data
-
-Perubahan barang, harga, stok, pelanggan, dan transaksi
-disimpan secara otomatis ke database aktif setelah proses
-penyimpanan berhasil.
-
-File `campgear_uji.sql` digunakan untuk instalasi awal.
-
-Perubahan data melalui aplikasi tidak mengubah isi file SQL
-tersebut secara otomatis.
-
-Jangan mengganti file SQL pengumpulan dengan hasil ekspor
-database yang telah berisi data pribadi pengguna.
+Foto identitas asli, foto selfie pelanggan, kredensial layanan
+eksternal, dan token pemulihan kata sandi aktif tidak disertakan
+dalam file instalasi database.
 
 ---
 
@@ -591,7 +598,7 @@ flowchart TD
 | Status | Keterangan |
 |---|---|
 | `menunggu` | Pesanan menunggu pemeriksaan admin |
-| `dikonfirmasi` | Pesanan disetujui dan menunggu pengambilan |
+| `dikonfirmasi` | Pesanan telah disetujui dan menunggu pengambilan |
 | `berjalan` | Perlengkapan sudah diambil pelanggan |
 | `selesai` | Perlengkapan telah dikembalikan |
 | `dibatalkan` | Transaksi telah dibatalkan |
@@ -610,15 +617,19 @@ flowchart TD
 
 ### 1. Durasi Penyewaan
 
-Tanggal mulai dan tanggal selesai sama-sama diperhitungkan.
+Tanggal mulai dan tanggal selesai sama-sama dihitung sebagai
+bagian dari durasi penyewaan.
 
 ```text
 Durasi = Selisih tanggal + 1 hari
 ```
 
-Penyewaan tanggal 1 sampai 3 Desember memiliki durasi tiga hari.
+Contoh penyewaan tanggal 1 sampai 3 Desember memiliki durasi
+tiga hari.
 
-### 2. Biaya Penyewaan
+### 2. Perhitungan Biaya
+
+Biaya dasar penyewaan dihitung menggunakan rumus berikut.
 
 ```text
 Biaya dasar = Harga per hari × Durasi × Jumlah unit
@@ -631,57 +642,63 @@ Diskon dan biaya tambahan diterapkan berdasarkan jenis alat.
 Penyewaan tenda selama minimal tiga hari mendapatkan
 diskon sebesar 10%.
 
+```text
+Harga per hari = Rp40.000
+Durasi         = 3 hari
+Biaya dasar    = Rp120.000
+Diskon 10%     = Rp12.000
+Total biaya    = Rp108.000
+```
+
 ### 4. Biaya Kebersihan
 
-Penyewaan peralatan masak dikenakan biaya kebersihan sebesar
-Rp5.000 per unit dalam satu transaksi penyewaan.
+Penyewaan peralatan masak dikenakan biaya kebersihan
+sebesar Rp5.000 per unit untuk setiap transaksi penyewaan.
+
+```text
+Harga per hari   = Rp15.000
+Durasi           = 3 hari
+Biaya dasar      = Rp45.000
+Biaya kebersihan = Rp5.000
+Total biaya      = Rp50.000
+```
 
 ### 5. Denda Keterlambatan
 
-Denda keterlambatan sebesar 50% dari total tarif dasar harian
-untuk setiap hari keterlambatan.
+Denda keterlambatan sebesar 50% dari total tarif dasar
+per hari untuk setiap hari keterlambatan.
 
 ```text
 Denda = Hari keterlambatan × 50% × Total tarif harian
 ```
 
-Contoh keterlambatan satu hari dengan total tarif dasar
-Rp55.000 per hari.
+Contoh keterlambatan pengembalian selama satu hari dengan
+total tarif dasar Rp55.000 per hari.
 
 ```text
 Denda = 1 × 50% × Rp55.000
-
 Denda = Rp27.500
 ```
 
 ### 6. Verifikasi Identitas
 
-Pelanggan melakukan verifikasi identitas dengan mengambil foto
-identitas dan selfie melalui kamera.
+Pelanggan melakukan verifikasi identitas dengan mengambil
+foto identitas dan selfie melalui kamera.
 
-Admin memeriksa kelengkapan identitas dan kecocokan wajah
-secara manual.
+Admin melakukan pemeriksaan secara manual terhadap kelengkapan
+identitas dan kecocokan wajah.
 
-Foto verifikasi disimpan dalam database selama proses penyewaan.
-
-Foto dihapus ketika admin mencatat pengembalian alat atau
-ketika pesanan dibatalkan.
-
-Selama demonstrasi akademik, gunakan dokumen identitas fiktif
-dan gambar simulasi untuk melindungi data pribadi.
+Foto verifikasi disimpan selama proses penyewaan dan dihapus
+ketika pengembalian dicatat atau pesanan dibatalkan.
 
 ### 7. Pembayaran
 
 CampGear menggunakan QRIS statis dengan pemeriksaan pembayaran
 secara manual oleh admin.
 
-Pelanggan dapat menghubungi admin melalui WhatsApp untuk
-menyampaikan bukti pembayaran.
+Pelanggan dapat mengirimkan bukti pembayaran melalui WhatsApp.
 
 Admin memeriksa penerimaan dana sebelum mengonfirmasi pesanan.
-
-Untuk demonstrasi akademik, gunakan simulasi pembayaran
-tanpa melakukan transfer dana sebenarnya.
 
 ### 8. Perubahan dan Pembatalan Pesanan
 
@@ -689,22 +706,22 @@ Pelanggan dapat mengubah atau membatalkan pesanan selama
 status transaksi masih menunggu dan belum terdapat catatan
 pembayaran berstatus menunggu atau lunas.
 
-Pelanggan yang telah melakukan pembayaran perlu menghubungi
+Pelanggan yang sudah melakukan pembayaran perlu menghubungi
 admin untuk penyelesaian lebih lanjut.
 
 ### 9. Pesanan Tidak Diambil
 
 Pesanan yang melewati tanggal selesai penyewaan dan belum
-diambil dapat ditutup oleh admin setelah pemeriksaan.
+diambil dapat ditutup oleh admin setelah dilakukan pemeriksaan.
 
-Transaksi tersebut menggunakan status `dibatalkan`.
+Transaksi kemudian menggunakan status `dibatalkan`.
 
-Riwayat pembayaran tetap tersimpan dan pengembalian dana
-dilakukan secara manual apabila diperlukan.
+Riwayat pembayaran tetap tersimpan. Pengembalian dana dilakukan
+secara manual apabila diperlukan.
 
 ---
 
-## Instalasi di Laragon
+## Instalasi
 
 ### 1. Persyaratan Sistem
 
@@ -713,11 +730,10 @@ Lingkungan pengembangan yang direkomendasikan:
 - PHP 8.4.
 - MySQL 8 atau MariaDB yang kompatibel.
 - Apache dengan modul `mod_rewrite`.
-- Composer 2.
+- Composer.
 - Laragon.
 - phpMyAdmin.
 - Browser yang mendukung JavaScript dan akses kamera.
-- Koneksi internet untuk pengiriman email melalui Gmail.
 
 Ekstensi PHP yang perlu tersedia:
 
@@ -725,73 +741,68 @@ Ekstensi PHP yang perlu tersedia:
 - PDO MySQL.
 - GD.
 - OpenSSL.
-- Ctype.
-- Filter.
-- Hash.
 
 ### 2. Mengunduh Project
 
 Unduh source code melalui repository GitHub dengan memilih
 menu **Code → Download ZIP**.
 
-Ekstrak project dan letakkan di dalam direktori `www` Laragon.
+Ekstrak project dan ubah nama folder menjadi `campgear`.
 
-Contoh lokasi instalasi:
+Letakkan folder tersebut pada direktori `www` di dalam
+instalasi Laragon.
+
+Contoh lokasi project:
 
 ```text
 E:\laragon\www\campgear
 ```
 
-Sesuaikan lokasi dengan direktori instalasi Laragon.
-
-Pastikan file `bootstrap.php` dan `composer.json` berada
-langsung di dalam folder utama `campgear`.
+Pastikan file `bootstrap.php` berada langsung di dalam
+folder utama `campgear`.
 
 ### 3. Menjalankan Laragon
 
 1. Buka Laragon.
 2. Klik **Start All**.
 3. Pastikan Apache dan MySQL berjalan.
-4. Buka Terminal Laragon.
+4. Buka terminal Laragon.
 
-### 4. Instalasi Dependensi
-
-Masuk ke direktori utama project melalui Terminal Laragon.
+Masuk ke direktori project.
 
 ```cmd
 cd /d E:\laragon\www\campgear
 ```
 
-Periksa versi PHP dan Composer.
+Sesuaikan lokasi direktori dengan instalasi Laragon
+pada komputer masing-masing.
 
-```bash
-php --version
-composer --version
-```
+### 4. Instalasi Dependensi
 
-Jalankan perintah berikut untuk memasang dependensi.
+Jalankan perintah berikut melalui terminal.
 
 ```bash
 composer install
 ```
 
+Composer akan menginstal dependensi berdasarkan file
+`composer.json` dan `composer.lock`.
+
 Pastikan folder `vendor` dan file `vendor/autoload.php`
 berhasil dibuat.
 
-Periksa instalasi PHPMailer dengan menjalankan perintah berikut.
-
-```bash
-composer show phpmailer/phpmailer
-```
-
-Folder `vendor` dihasilkan oleh Composer dan dikecualikan
-dari repository GitHub melalui `.gitignore`.
+Dependensi PHPMailer digunakan untuk mendukung pengiriman
+email pemulihan kata sandi melalui SMTP.
 
 ### 5. Membuat Database
 
-Buka phpMyAdmin, kemudian pilih menu SQL.
+Buka phpMyAdmin melalui browser.
 
-Jalankan perintah berikut untuk instalasi baru.
+```text
+http://localhost/phpmyadmin/
+```
+
+Pilih menu **SQL**, kemudian jalankan perintah berikut.
 
 ```sql
 CREATE DATABASE campgear_uji
@@ -799,35 +810,33 @@ CHARACTER SET utf8mb4
 COLLATE utf8mb4_unicode_ci;
 ```
 
-Apabila database `campgear_uji` sudah tersedia dan aplikasi
-telah berjalan, lewati proses pembuatan dan impor ulang database.
+Gunakan database kosong untuk instalasi awal.
 
 ### 6. Import Database
 
-1. Buka phpMyAdmin.
-2. Pilih database `campgear_uji`.
-3. Buka menu **Import**.
-4. Klik **Choose File**.
-5. Pilih file `database/campgear_uji.sql`.
-6. Klik **Import**.
-7. Pastikan seluruh 10 tabel berhasil dibuat.
+1. Pilih database `campgear_uji`.
+2. Buka menu **Import**.
+3. Klik **Choose File**.
+4. Pilih file `database/campgear_uji.sql`.
+5. Klik **Import**.
+6. Pastikan seluruh 10 tabel berhasil dibuat.
 
-Gunakan database kosong untuk instalasi awal.
+Apabila aplikasi sudah berjalan menggunakan database
+yang sama, proses pembuatan dan import database dapat dilewati.
 
 ### 7. Konfigurasi Environment
 
 Salin file `.env.example` menjadi `.env` pada direktori utama
 project.
 
-Pada Terminal Laragon menggunakan CMD, jalankan perintah berikut.
+Untuk instalasi baru, jalankan perintah berikut melalui
+terminal CMD atau Laragon.
 
 ```cmd
 if not exist .env copy .env.example .env
 ```
 
-Pertahankan file `.env` yang sudah dikonfigurasi sebelumnya.
-
-Contoh konfigurasi aplikasi tersedia di bawah ini.
+Sesuaikan konfigurasi aplikasi pada file `.env`.
 
 ```dotenv
 APP_NAME=CampGear
@@ -836,161 +845,93 @@ APP_DEBUG=false
 APP_URL=http://localhost/campgear/public
 APP_TIMEZONE=Asia/Jakarta
 
-DB_HOST=localhost
+DB_HOST=127.0.0.1
 DB_PORT=3306
 DB_NAME=campgear_uji
 DB_USERNAME=""
 DB_PASSWORD=""
 DB_CHARSET=utf8mb4
-
-MAIL_HOST=smtp.gmail.com
-MAIL_PORT=587
-MAIL_ENCRYPTION=tls
-MAIL_USERNAME=""
-MAIL_PASSWORD=""
-MAIL_FROM_ADDRESS=""
-MAIL_FROM_NAME=CampGear
 ```
 
-Sesuaikan nilai `DB_USERNAME` dan `DB_PASSWORD` dengan
-konfigurasi database lokal.
+Isi `DB_USERNAME` dan `DB_PASSWORD` sesuai konfigurasi
+MySQL pada komputer masing-masing.
 
-Konfigurasi email diisi menggunakan akun pengirim yang
-telah disiapkan.
+Pertahankan bagian konfigurasi email yang tersedia
+pada file `.env.example` dan sesuaikan nilainya pada `.env`.
 
-Seluruh kredensial asli hanya disimpan dalam file `.env`.
+Jangan mengunggah file `.env` ke repository publik.
 
-### 8. Menjalankan Aplikasi
+### 8. Konfigurasi Email
+
+CampGear menggunakan PHPMailer dan SMTP untuk mengirimkan
+tautan pemulihan kata sandi kepada pelanggan.
+
+Konfigurasi yang diperlukan meliputi:
+
+- SMTP host.
+- SMTP port.
+- Alamat email pengirim.
+- Username SMTP.
+- Password aplikasi SMTP.
+- Metode enkripsi.
+- Nama pengirim.
+
+Apabila menggunakan Gmail SMTP, konfigurasi yang dapat
+digunakan adalah sebagai berikut.
+
+| Konfigurasi | Nilai |
+|---|---|
+| SMTP Host | `smtp.gmail.com` |
+| SMTP Port | `587` |
+| Enkripsi | STARTTLS |
+| Autentikasi | Aktif |
+| Password | Google App Password |
+
+Simpan seluruh kredensial SMTP pada file `.env`.
+
+Gunakan akun pengujian dengan alamat email yang dapat
+menerima pesan untuk menguji fitur lupa kata sandi.
+
+### 9. Menjalankan Aplikasi
 
 Buka browser dan akses halaman berikut.
 
-| Halaman | Alamat Lokal |
-|---|---|
-| Beranda | [CampGear](http://localhost/campgear/public/) |
-| Login Pelanggan | [Masuk Pelanggan](http://localhost/campgear/public/pelanggan-login.php) |
-| Registrasi | [Daftar Pelanggan](http://localhost/campgear/public/pelanggan-login.php?mode=daftar) |
-| Login Admin | [Masuk Admin](http://localhost/campgear/public/admin-login.php) |
-| Lupa Kata Sandi | [Pemulihan Akun](http://localhost/campgear/public/lupa-password.php) |
-| Cara Sewa | [Panduan Penyewaan](http://localhost/campgear/public/cara-sewa.php) |
-| Syarat Sewa | [Ketentuan Penyewaan](http://localhost/campgear/public/syarat.php) |
-| FAQ | [Pertanyaan Umum](http://localhost/campgear/public/faq.php) |
+#### Halaman Utama
 
----
-
-## Konfigurasi Email
-
-CampGear menggunakan PHPMailer dan SMTP Gmail untuk mengirim
-tautan pemulihan kata sandi langsung ke alamat email pelanggan
-yang terdaftar.
-
-### 1. Menyiapkan Akun Pengirim
-
-1. Siapkan akun Gmail khusus pengiriman email aplikasi.
-2. Aktifkan Verifikasi 2 Langkah pada akun Google.
-3. Buka halaman Sandi Aplikasi Google apabila tersedia.
-4. Buat sandi aplikasi dengan nama CampGear.
-5. Simpan sandi aplikasi secara privat.
-6. Masukkan konfigurasi pengirim ke file `.env`.
-
-### 2. Konfigurasi SMTP
-
-| Variabel | Keterangan |
-|---|---|
-| `MAIL_HOST` | smtp.gmail.com |
-| `MAIL_PORT` | 587 |
-| `MAIL_ENCRYPTION` | tls |
-| `MAIL_USERNAME` | Alamat Gmail pengirim |
-| `MAIL_PASSWORD` | Sandi aplikasi Google |
-| `MAIL_FROM_ADDRESS` | Alamat Gmail pengirim yang sama |
-| `MAIL_FROM_NAME` | CampGear |
-
-Gunakan sandi aplikasi Google pada `MAIL_PASSWORD`.
-
-Jangan memasukkan kata sandi utama akun Google ke dalam
-source code aplikasi.
-
-### 3. Alur Pemulihan Kata Sandi
-
-```mermaid
-flowchart TD
-    A[Pelanggan membuka Lupa Kata Sandi]
-    A --> B[Memasukkan email]
-    B --> C{Email terdaftar dan memenuhi syarat?}
-
-    C -->|Ya| D[Membuat token acak]
-    D --> E[Menyimpan hash token]
-    E --> F[Mengirim tautan melalui PHPMailer]
-
-    C -->|Tidak| G[Menampilkan pemberitahuan umum]
-    F --> H[Pelanggan membuka tautan]
-    H --> I{Token valid?}
-
-    I -->|Tidak| J[Permintaan ditolak]
-    I -->|Ya| K[Membuat kata sandi baru]
-
-    K --> L[Menyimpan hash kata sandi baru]
-    L --> M[Menonaktifkan token]
-    M --> N[Login dengan kata sandi baru]
+```text
+http://localhost/campgear/public/
 ```
 
-### 4. Ketentuan Pemulihan Kata Sandi
+#### Login Pelanggan
 
-- Tautan pemulihan berlaku selama 15 menit.
-- Tautan hanya dapat digunakan satu kali.
-- Permintaan token baru memiliki jeda minimal 60 detik.
-- Token dibuat menggunakan `random_bytes()`.
-- Token disimpan dalam bentuk hash SHA-256.
-- Kata sandi baru disimpan menggunakan `password_hash()`.
-- Pemberitahuan permintaan reset dibuat sama untuk menjaga privasi akun.
-- Akun dummy dengan domain `.test` tidak menerima email pemulihan.
+```text
+http://localhost/campgear/public/pelanggan-login.php
+```
 
-### 5. Pengujian Email
+#### Login Admin
 
-1. Daftar menggunakan email aktif untuk pengujian.
-2. Logout dari akun pelanggan.
-3. Buka halaman **Lupa Kata Sandi**.
-4. Masukkan alamat email yang telah terdaftar.
-5. Klik **Kirim tautan reset**.
-6. Periksa kotak masuk dan folder spam.
-7. Buka tautan pemulihan.
-8. Masukkan dan konfirmasi kata sandi baru.
-9. Login menggunakan kata sandi baru.
-10. Pastikan tautan sebelumnya tidak dapat digunakan kembali.
+```text
+http://localhost/campgear/public/admin-login.php
+```
 
-Untuk pengujian lokal, buka tautan melalui perangkat yang
-menjalankan Laragon.
+#### Lupa Kata Sandi
 
-Gunakan akun pengujian tambahan agar kredensial akun dummy
-penilaian tetap sesuai dengan informasi pengumpulan.
-
-### 6. File yang Berkaitan
-
-- [lupa-password.php](public/lupa-password.php)
-- [reset-password.php](public/reset-password.php)
-- [ResetPasswordRepository.php](src/data/ResetPasswordRepository.php)
-- [.env.example](.env.example)
-- [composer.json](composer.json)
-- [composer.lock](composer.lock)
-
-### Dokumentasi Referensi
-
-- [PHPMailer](https://github.com/PHPMailer/PHPMailer)
-- [Composer](https://getcomposer.org/)
-- [Verifikasi 2 Langkah Google](https://support.google.com/accounts/answer/185839)
-- [Sandi Aplikasi Google](https://support.google.com/accounts/answer/185833)
+```text
+http://localhost/campgear/public/lupa-password.php
+```
 
 ---
 
 ## Akses Aplikasi
 
-CampGear memiliki dua role pengguna dengan hak akses berbeda.
+CampGear memiliki dua peran pengguna dengan hak akses berbeda.
 
 | Hak Akses | Admin | Pelanggan |
 |---|:---:|:---:|
 | Melihat katalog | ✅ | ✅ |
-| Mengelola barang | ✅ | ❌ |
+| Mengelola data barang | ✅ | ❌ |
 | Mengubah harga barang | ✅ | ❌ |
-| Mengelola stok | ✅ | ❌ |
+| Mengubah stok barang | ✅ | ❌ |
 | Mengelola foto barang | ✅ | ❌ |
 | Mengelola seluruh pesanan | ✅ | ❌ |
 | Memeriksa identitas penyewa | ✅ | ❌ |
@@ -1006,7 +947,8 @@ CampGear memiliki dua role pengguna dengan hak akses berbeda.
 
 ### Akun Pengujian
 
-Akun dummy untuk setiap role tersedia dalam database pengujian.
+Akun dummy untuk setiap peran telah disediakan dalam
+database pengujian.
 
 | No. | Role | Halaman Login |
 |---:|---|---|
@@ -1016,10 +958,19 @@ Akun dummy untuk setiap role tersedia dalam database pengujian.
 Informasi email dan kata sandi akun dummy disampaikan
 secara terpisah melalui sistem pengumpulan Final Project.
 
-Akun pengujian hanya digunakan untuk mengakses fitur aplikasi.
+Akun pengujian digunakan untuk mengakses fitur aplikasi
+sesuai dengan hak akses masing-masing.
 
-Kredensial hosting, database server, Gmail pengirim,
-dan layanan eksternal tidak disertakan dalam repository.
+Pengujian fitur pemulihan kata sandi dapat dilakukan
+menggunakan akun tambahan dengan alamat email aktif.
+
+### Ketentuan Demonstrasi
+
+- Gunakan data fiktif selama demonstrasi akademik.
+- Gunakan dokumen identitas contoh untuk pengujian verifikasi.
+- Hindari penggunaan dokumen identitas pribadi asli.
+- Pengujian pembayaran dilakukan tanpa melakukan transfer dana sebenarnya.
+- Pertahankan kredensial akun dummy selama proses penilaian berlangsung.
 
 ---
 
@@ -1040,10 +991,9 @@ pengembangan aplikasi.
 | Validasi Input | Pemeriksaan data pada sisi server |
 | Validasi Upload | Pemeriksaan tipe dan ukuran gambar |
 | Token Reset Password | Token acak dengan hash SHA-256 |
-| Masa Berlaku Token | 15 menit dan satu kali penggunaan |
-| Pembatasan Permintaan Reset | Jeda minimal 60 detik |
-| Pengiriman Email | SMTP dengan STARTTLS |
-| Konfigurasi Rahasia | File `.env` |
+| Masa Berlaku Token | 15 menit |
+| Konfigurasi Database | File `.env` |
+| Pengiriman Email | PHPMailer dan SMTP |
 | Penanganan Error | Exception handling dan error log |
 | Pembatasan Akses File | Konfigurasi `.htaccess` pada Apache |
 | Konsistensi Transaksi | Database transaction dan rollback |
@@ -1051,21 +1001,25 @@ pengembangan aplikasi.
 
 ### Perlindungan Data Pengguna
 
-- Kata sandi pelanggan dan admin disimpan dalam bentuk hash.
-- Kredensial database disimpan melalui file `.env`.
-- Sandi aplikasi Gmail disimpan melalui file `.env`.
+- Kata sandi disimpan dalam bentuk hash.
+- Kredensial database dikelola melalui konfigurasi `.env`.
+- Kredensial SMTP dikelola melalui konfigurasi `.env`.
 - Informasi akun pribadi diakses berdasarkan sesi pelanggan.
 - Foto verifikasi disimpan dalam database.
-- Foto verifikasi diperiksa melalui halaman admin.
+- Pemeriksaan foto identitas dilakukan melalui halaman admin.
 - Foto verifikasi dihapus setelah pengembalian atau pembatalan.
-- Token pemulihan memiliki batas waktu penggunaan.
+- Token pemulihan kata sandi memiliki batas waktu penggunaan.
+- Token pemulihan kata sandi hanya dapat digunakan satu kali.
 - Kesalahan internal dicatat melalui log server.
 
 ### File yang Dikecualikan dari Repository
 
+File dan data berikut harus disimpan di luar repository publik.
+
 - File `.env` berisi konfigurasi asli.
 - Kredensial database server.
-- Sandi aplikasi Gmail.
+- Kredensial SMTP.
+- Google App Password.
 - API key dan access token.
 - Kredensial hosting.
 - File cadangan database yang berisi data pribadi.
@@ -1073,234 +1027,93 @@ pengembangan aplikasi.
 - File log dan file sementara.
 - File arsip pengembangan.
 - File pengujian internal.
-- Folder `vendor`.
 
-File `.env.example`, `composer.json`, dan `composer.lock`
-disertakan untuk mendukung instalasi ulang aplikasi.
-
-Sebelum publikasi, periksa seluruh file dan riwayat Git
-untuk memastikan tidak ada kredensial asli atau data pribadi
-yang ikut tersimpan.
+File `.env.example` disediakan sebagai contoh konfigurasi
+aplikasi tanpa kredensial asli.
 
 ---
 
 ## Konfigurasi Hosting
 
-### 1. Persyaratan Hosting
+### 1. Konfigurasi Production
 
-- PHP dengan versi yang kompatibel.
-- MySQL atau MariaDB.
-- Dukungan PDO MySQL.
-- Dukungan GD dan OpenSSL.
-- Dukungan HTTPS.
-- Akses pengiriman SMTP keluar melalui port 587.
-- Direktori penyimpanan foto yang dapat ditulis aplikasi.
-- Dukungan Composer atau instalasi dependensi secara lokal.
-
-### 2. Instalasi Dependensi Production
-
-Apabila hosting mendukung Terminal dan Composer, jalankan
-perintah berikut dari direktori utama project.
-
-```bash
-composer install --no-dev --optimize-autoloader
-```
-
-Apabila hosting tidak menyediakan Composer, jalankan perintah
-tersebut pada lingkungan lokal dengan versi PHP dan ekstensi
-yang sesuai dengan server hosting.
-
-Unggah folder `vendor` yang dihasilkan ke direktori utama
-aplikasi pada hosting.
-
-Pastikan file `vendor/autoload.php` tersedia.
-
-### 3. Konfigurasi Environment Production
-
-Buat file `.env` secara privat pada server hosting.
-
-Gunakan konfigurasi dasar berikut.
+Pada server hosting, sesuaikan file `.env` menggunakan
+konfigurasi production.
 
 ```dotenv
-APP_NAME=CampGear
 APP_ENV=production
 APP_DEBUG=false
 APP_URL=https://domain-aplikasi.example
 APP_TIMEZONE=Asia/Jakarta
+```
 
+Ganti alamat contoh dengan alamat website yang sebenarnya.
+
+Pastikan `APP_URL` sesuai dengan alamat utama aplikasi
+agar tautan pemulihan kata sandi mengarah ke website hosting.
+
+### 2. Konfigurasi Database
+
+Buat database baru melalui panel hosting.
+
+Import file berikut ke database yang telah disiapkan.
+
+```text
+database/campgear_uji.sql
+```
+
+Sesuaikan konfigurasi database pada file `.env` di server.
+
+```dotenv
 DB_HOST=""
 DB_PORT=3306
 DB_NAME=""
 DB_USERNAME=""
 DB_PASSWORD=""
 DB_CHARSET=utf8mb4
-
-MAIL_HOST=smtp.gmail.com
-MAIL_PORT=587
-MAIL_ENCRYPTION=tls
-MAIL_USERNAME=""
-MAIL_PASSWORD=""
-MAIL_FROM_ADDRESS=""
-MAIL_FROM_NAME=CampGear
 ```
 
-Ganti `APP_URL` dengan alamat HTTPS aplikasi yang sebenarnya.
+Isi setiap nilai sesuai informasi yang diberikan oleh
+penyedia hosting.
 
-Sesuaikan konfigurasi database dengan informasi dari penyedia
-hosting.
+### 3. Instalasi Dependensi
 
-Isi konfigurasi SMTP menggunakan akun pengirim yang telah
-disiapkan.
+Apabila hosting menyediakan akses terminal dan Composer,
+jalankan perintah berikut dari direktori utama project.
 
-### 4. Konfigurasi Database Hosting
+```bash
+composer install --no-dev --optimize-autoloader
+```
 
-1. Buat database kosong melalui panel hosting.
-2. Siapkan pengguna database beserta hak akses yang diperlukan.
-3. Buka phpMyAdmin hosting.
-4. Pilih database yang telah dibuat.
-5. Import file `database/campgear_uji.sql`.
-6. Pastikan seluruh 10 tabel berhasil dibuat.
-7. Sesuaikan konfigurasi database pada file `.env`.
+Apabila hosting tidak menyediakan Composer, instal dependensi
+pada komputer lokal menggunakan versi PHP yang kompatibel,
+kemudian unggah folder `vendor` ke direktori utama aplikasi
+pada hosting.
 
-Nama database hosting mengikuti ketentuan penyedia hosting.
+### 4. Konfigurasi Web Server
 
-### 5. Konfigurasi Web Server
-
-- Arahkan document root website ke direktori `public` apabila didukung.
+- Arahkan document root website ke direktori `public` apabila didukung hosting.
 - Simpan file konfigurasi dan source code internal di luar direktori publik.
 - Sesuaikan aturan `.htaccess` dengan struktur direktori hosting.
 - Sesuaikan pengalihan lokal `/campgear/public/` sebelum digunakan di hosting.
-- Aktifkan HTTPS untuk mendukung akses kamera.
+- Aktifkan HTTPS agar fitur kamera dapat digunakan.
+- Pastikan ekstensi PDO MySQL, GD, dan OpenSSL tersedia.
 - Pastikan direktori `public/uploads/` dapat ditulis oleh aplikasi.
 - Batasi akses langsung terhadap file internal.
-- Cegah eksekusi skrip PHP di dalam direktori unggahan.
 - Nonaktifkan tampilan kesalahan PHP kepada pengunjung.
-- Pastikan file `.env` tidak dapat diakses melalui browser.
+- Pastikan versi source code pada hosting sesuai dengan repository GitHub.
 
-### 6. Pemeriksaan Sebelum Publikasi
+### 5. Konfigurasi Email
 
-- [ ] Source code GitHub sesuai dengan versi hosting.
-- [ ] Repository GitHub berstatus Public.
-- [ ] File `.env` tidak masuk ke repository.
-- [ ] File `.env.example` tersedia.
-- [ ] File `.gitignore` tersedia.
-- [ ] File `composer.json` tersedia.
-- [ ] File `composer.lock` tersedia.
-- [ ] File `database/campgear_uji.sql` tersedia.
-- [ ] Folder `vendor` tersedia pada hosting.
-- [ ] File pengujian internal tidak dipublikasikan.
-- [ ] Database pengumpulan hanya berisi struktur dan data dummy.
-- [ ] Tidak ada foto identitas asli dalam repository.
-- [ ] Tidak ada kredensial SMTP dalam repository.
-- [ ] Nomor kontak dan aset QRIS sesuai untuk demonstrasi.
-- [ ] Debug mode sudah dinonaktifkan.
-- [ ] Website dapat diakses melalui HTTPS.
-- [ ] Seluruh foto perlengkapan dapat ditampilkan.
-- [ ] Akun dummy Admin dapat digunakan.
-- [ ] Akun dummy Pelanggan dapat digunakan.
-- [ ] Fitur pemulihan kata sandi dapat mengirim email.
-- [ ] Tautan pemulihan mengarah ke domain hosting.
-- [ ] Kamera dapat digunakan melalui website hosting.
-- [ ] Seluruh fitur utama sudah diuji pada hosting.
+Sesuaikan konfigurasi SMTP pada file `.env` di server hosting.
 
----
+Pastikan penyedia hosting mendukung koneksi SMTP yang digunakan.
 
-## Pengujian
+Lakukan pengujian pengiriman email pemulihan kata sandi
+menggunakan akun pengujian dengan alamat email aktif.
 
-### Pengujian Fungsional
-
-Tabel berikut merupakan skenario pengujian dan hasil yang
-diharapkan dari setiap fitur aplikasi.
-
-| No. | Fitur | Hasil yang Diharapkan |
-|---:|---|---|
-| 1 | Registrasi | Akun pelanggan berhasil dibuat |
-| 2 | Login Admin | Admin berhasil masuk ke panel administrasi |
-| 3 | Login Pelanggan | Pelanggan berhasil masuk ke aplikasi |
-| 4 | Katalog | Seluruh alat dan foto berhasil ditampilkan |
-| 5 | Pencarian | Hasil sesuai kata kunci |
-| 6 | Filter | Produk sesuai kategori dan rentang harga |
-| 7 | Pengurutan | Urutan produk sesuai pilihan pengguna |
-| 8 | Favorit | Produk dapat ditambahkan dan dihapus |
-| 9 | Detail Barang | Informasi barang ditampilkan dengan benar |
-| 10 | Edit Profil | Nama dan nomor HP berhasil diperbarui |
-| 11 | Penyewaan | Transaksi berhasil dibuat |
-| 12 | Ketersediaan Stok | Jumlah alat sesuai periode penyewaan |
-| 13 | Perhitungan Biaya | Total sesuai durasi dan jenis alat |
-| 14 | Diskon Tenda | Diskon diterapkan untuk minimal tiga hari |
-| 15 | Biaya Kebersihan | Biaya tambahan sesuai jumlah alat masak |
-| 16 | Verifikasi Identitas | Foto pengujian berhasil diproses |
-| 17 | Pembayaran | Informasi QRIS berhasil ditampilkan |
-| 18 | Edit Pesanan | Perubahan pesanan sesuai ketentuan |
-| 19 | Pembatalan | Pesanan dapat dibatalkan sesuai ketentuan |
-| 20 | Riwayat Pesanan | Transaksi pelanggan berhasil ditampilkan |
-| 21 | Tambah Barang | Barang baru tersimpan dalam database |
-| 22 | Edit Harga | Harga terbaru ditampilkan pada katalog |
-| 23 | Edit Stok | Perubahan stok tersimpan dalam database |
-| 24 | Edit Deskripsi | Deskripsi berhasil diperbarui |
-| 25 | Ganti Foto | Foto barang berhasil diperbarui |
-| 26 | Nonaktifkan Barang | Barang tidak tampil di katalog |
-| 27 | Aktifkan Barang | Barang kembali tampil di katalog |
-| 28 | Konfirmasi Pesanan | Status berubah menjadi dikonfirmasi |
-| 29 | Pengambilan Alat | Status berubah menjadi berjalan |
-| 30 | Pengembalian Alat | Status berubah menjadi selesai |
-| 31 | Denda Keterlambatan | Denda dihitung sesuai lama keterlambatan |
-| 32 | Pesanan Tidak Diambil | Admin dapat menutup pesanan sesuai ketentuan |
-| 33 | Penghapusan Foto | Foto verifikasi dihapus setelah selesai atau dibatalkan |
-| 34 | Lupa Kata Sandi | Email pemulihan diterima pelanggan |
-| 35 | Reset Kata Sandi | Kata sandi baru berhasil disimpan |
-| 36 | Login Password Baru | Pelanggan dapat masuk menggunakan password baru |
-| 37 | Password Lama | Password lama tidak dapat digunakan |
-| 38 | Token Sekali Pakai | Tautan yang telah digunakan ditolak |
-| 39 | Logout Admin | Admin kembali ke halaman login admin |
-| 40 | Logout Pelanggan | Pelanggan berhasil keluar dari akun |
-
-### Pengujian Validasi
-
-| Skenario | Hasil yang Diharapkan |
-|---|---|
-| Nama pelanggan kosong | Data ditolak |
-| Format email tidak sesuai | Data ditolak |
-| Nomor HP tidak valid | Data ditolak |
-| Harga barang negatif | Data ditolak |
-| Stok barang negatif | Data ditolak |
-| Stok lebih kecil dari kebutuhan pesanan aktif | Perubahan ditolak |
-| Tanggal mulai di masa lalu | Penyewaan ditolak |
-| Tanggal selesai sebelum tanggal mulai | Penyewaan ditolak |
-| Jumlah sewa melebihi stok | Penyewaan ditolak |
-| Foto verifikasi belum lengkap | Penyewaan ditolak |
-| Ketentuan penyewaan belum disetujui | Penyewaan ditolak |
-| Pengambilan di luar periode sewa | Pengambilan ditolak |
-| Pengembalian terlambat | Denda dihitung otomatis |
-| Konfirmasi password tidak sesuai | Perubahan ditolak |
-
-### Pengujian Keamanan
-
-| Skenario | Hasil yang Diharapkan |
-|---|---|
-| Akses langsung file `.env` | Isi file tidak dapat diakses |
-| Akses langsung file database SQL | Isi file tidak dapat diakses |
-| Akses langsung konfigurasi database | Isi konfigurasi tidak dapat diakses |
-| Akses halaman admin tanpa login | Dialihkan ke login admin |
-| Akses profil tanpa login | Dialihkan ke login pelanggan |
-| Login dengan kata sandi salah | Login ditolak |
-| Token reset kedaluwarsa | Permintaan ditolak |
-| Token reset yang sudah digunakan | Permintaan ditolak |
-| Permintaan reset berulang dalam 60 detik | Token baru tidak dibuat |
-| Formulir dengan token CSRF tidak valid | Permintaan ditolak |
-| Akses pesanan pelanggan lain | Akses ditolak |
-| Akses foto setelah transaksi selesai | Foto tidak tersedia |
-
-### Pengujian Demonstrasi
-
-Selama demonstrasi akademik, gunakan data fiktif untuk
-pengujian identitas dan transaksi penyewaan.
-
-Gunakan akun email pengujian yang dapat diakses untuk
-mencoba fitur pemulihan kata sandi.
-
-Pengujian pembayaran dilakukan menggunakan skenario simulasi
-tanpa melakukan transfer dana sebenarnya.
+Pastikan tautan pemulihan mengarah ke alamat website hosting
+dan dapat digunakan sebelum masa berlaku token berakhir.
 
 ---
 
@@ -1309,7 +1122,7 @@ tanpa melakukan transfer dana sebenarnya.
 | Keterangan | Informasi |
 |---|---|
 | Nama Aplikasi | CampGear |
-| Jenis Aplikasi | Sistem Informasi Penyewaan |
+| Jenis Aplikasi | Sistem Informasi Penyewaan Peralatan Camping |
 | Platform | Website |
 | Mata Kuliah | Pemrograman Berorientasi Objek |
 | Jenis Tugas | Final Project |
@@ -1318,13 +1131,11 @@ tanpa melakukan transfer dana sebenarnya.
 | Database | MySQL / MariaDB |
 | Framework PHP | Tanpa Framework |
 | Library Email | PHPMailer |
-| Layanan Email | SMTP Gmail |
 | Dependency Manager | Composer |
 | Jumlah Role | 2 |
 | Jumlah Tabel Database | 10 |
 | Jumlah Kategori Awal | 5 |
-| Jumlah Jenis Perlengkapan Awal | 11 |
-| Total Unit Perlengkapan Awal | 98 |
+| Jumlah Perlengkapan Awal | 11 |
 
 ---
 
