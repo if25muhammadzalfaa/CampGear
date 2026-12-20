@@ -1,0 +1,216 @@
+.panel.akun-panel {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1.05fr);
+
+    align-content: center;
+
+    column-gap: clamp(26px, 5vw, 66px);
+
+    width: min(100%, 940px);
+    position: relative;
+
+    margin: 18px auto;
+
+    min-height: 490px;
+    padding: clamp(25px, 4vw, 46px);
+
+    border-radius: 24px;
+    overflow: hidden;
+
+    box-shadow: 0 12px 36px #183c2c0d;
+}
+
+
+.akun-panel::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 0 53% 0 0;
+
+    background:
+        url("../img/kemah.png")
+        76% bottom / auto 68% no-repeat,
+
+        linear-gradient(
+            145deg,
+            #e3efe2,
+            #fff1cd
+        );
+}
+
+.akun-panel > * {
+    grid-column: 2;
+    min-width: 0;
+}
+
+
+.akun-panel h1 {
+    margin: 0 0 16px;
+
+    font-size: clamp(1.7rem, 3vw, 2.1rem);
+
+    color: var(--utama-gelap);
+}
+
+.akun-panel p:not(.alert) {
+    color: var(--redup);
+    margin: 0 0 12px;
+}
+
+
+.akun-panel label {
+    font-size: .92rem;
+
+    margin: 14px 0 5px;
+    font-weight: 700;
+}
+
+.akun-panel input:not([type="hidden"]) {
+    font-size: 1rem;
+    font-weight: 400;
+
+    min-height: 46px;
+    border-radius: 11px;
+
+    transition:
+        border-color .2s ease,
+        box-shadow .2s ease;
+}
+
+.akun-panel input:not(
+    [type="hidden"],
+    [type="password"]
+):focus {
+    border-color: var(--utama);
+
+    box-shadow: 0 0 0 3px #24543e1a;
+}
+
+
+.akun-sandi {
+    display: flex;
+    align-items: center;
+
+    border: 1px solid #aabbb0;
+    border-radius: 11px;
+
+    overflow: hidden;
+    background: white;
+}
+
+.akun-panel .akun-sandi input:not([type="hidden"]) {
+    width: 100%;
+    border: 0;
+    box-shadow: none;
+}
+
+.akun-sandi button {
+    flex: none;
+
+    background: none;
+    border: 0;
+
+    color: var(--utama);
+
+    font-weight: 700;
+
+    padding: 0 12px;
+    align-self: stretch;
+
+    border-radius: 0 10px 10px 0;
+
+    font-size: .84rem;
+
+    cursor: pointer;
+
+    transition: background .2s ease;
+}
+
+.akun-sandi button svg {
+    display: block;
+}
+
+.akun-sandi button:hover {
+    background: var(--lembut);
+}
+
+.akun-sandi button:focus-visible {
+    outline-offset: -3px;
+}
+
+.akun-sandi input::-ms-reveal {
+    display: none;
+}
+
+.akun-panel small {
+    color: var(--redup);
+}
+
+
+.akun-panel .akun-kirim {
+    width: 100%;
+
+    min-height: 48px;
+    border-radius: 11px;
+
+    margin: 18px 0;
+
+    transition:
+        background .2s ease,
+        transform .2s ease;
+}
+
+.akun-panel .akun-kirim:hover {
+    transform: translateY(-2px);
+}
+
+
+.akun-panel .akun-ganti {
+    border-top: 1px solid var(--garis);
+
+    text-align: center;
+
+    padding-top: 18px;
+
+    font-size: .9rem;
+}
+
+.akun-ganti a {
+    font-weight: 700;
+}
+
+
+@media (max-width: 730px) {
+
+    .panel.akun-panel {
+        display: block;
+
+        max-width: 470px;
+        padding: 22px;
+
+        margin: 0 auto;
+        min-height: 0;
+    }
+
+    .akun-panel::before {
+        display: block;
+
+        position: static;
+
+        margin: -22px -22px 20px;
+
+        height: 130px;
+
+        background-size:
+            auto 115%,
+            cover;
+
+        background-position:
+            right bottom,
+            center;
+    }
+}

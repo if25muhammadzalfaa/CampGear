@@ -1,0 +1,102 @@
+#verifikasi,
+.verifikasi-admin {
+    padding: clamp(14px, 3vw, 24px);
+    margin-block: 20px;
+    border: 1px solid var(--garis);
+    border-radius: 14px;
+    background: var(--krem);
+}
+
+#verifikasi legend,
+.verifikasi-admin legend {
+    color: var(--utama-gelap);
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+#verifikasi p,
+.verifikasi-admin p {
+    margin: 0 0 12px;
+    max-width: 75ch;
+}
+
+#verifikasi [hidden],
+#petunjuk-foto:empty {
+    display: none !important;
+}
+
+#petunjuk-foto {
+    padding: 12px 14px;
+    border-left: 4px solid var(--utama);
+    border-radius: 6px;
+    background: white;
+    color: var(--utama-gelap);
+    font-weight: 600;
+}
+
+
+#kamera,
+#hasil-foto {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    max-height: 55vh;
+    object-fit: contain;
+    margin: 16px auto;
+    border-radius: 12px;
+    background: #15231d;
+}
+
+
+.aksi-verifikasi,
+.verifikasi-admin .admin-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.aksi-verifikasi .tombol,
+.verifikasi-admin .tombol {
+    margin: 0;
+}
+
+#aksi-foto:disabled,
+#kirim-sewa:disabled {
+    background: #dce3df;
+    color: #48584e;
+    cursor: not-allowed;
+}
+
+
+.kesepakatan-sewa label,
+.verifikasi-admin label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.kesepakatan-sewa input[type="checkbox"],
+.verifikasi-admin input[type="checkbox"] {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    margin: 3px 0 0;
+    accent-color: var(--utama);
+}
+
+.verifikasi-admin small {
+    display: block;
+    color: var(--redup);
+}
+
+
+@media (max-width: 640px) {
+    .aksi-verifikasi .tombol,
+    .verifikasi-admin .tombol,
+    #kirim-sewa {
+        width: 100%;
+    }
+}

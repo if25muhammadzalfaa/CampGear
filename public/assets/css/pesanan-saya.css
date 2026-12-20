@@ -1,0 +1,491 @@
+.riwayat {
+    color: var(--utama-gelap);
+}
+
+.riwayat svg {
+    width: 18px;
+    height: 18px;
+
+    flex: none;
+
+    fill: none;
+
+    stroke: currentColor;
+    stroke-width: 1.9;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+
+.r-judul,
+.r-filter,
+.r-filter a,
+.r-info,
+.r-aksi,
+.r-bawah summary {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+}
+
+.r-judul {
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+}
+
+.r-judul h1 {
+    margin: 0;
+
+    font-size: clamp(1.7rem, 3.6vw, 2.65rem);
+}
+
+
+
+.r-select {
+    display: none;
+}
+
+.r-filter {
+    margin: 18px 0 24px;
+
+    gap: clamp(14px, 2.6vw, 34px);
+
+    border-bottom: 1px solid #cfd8ca;
+}
+
+.r-filter a {
+    min-height: 52px;
+
+    margin-bottom: -1px;
+
+    border-bottom: 3px solid transparent;
+
+    text-decoration: none;
+
+    font-size: .92rem;
+
+    color: var(--redup);
+}
+
+.r-filter a:is(:hover, [aria-current]) {
+    color: var(--utama);
+
+    border-color: var(--utama);
+}
+
+.r-filter a[aria-current] {
+    font-weight: 700;
+}
+
+.r-filter span {
+    background: #dfead9;
+
+    padding: 2px 9px;
+
+    border-radius: 20px;
+
+    font-size: .8rem;
+}
+
+
+
+.riwayat > .panel {
+    text-align: center;
+}
+
+.riwayat > .panel a {
+    font-weight: 700;
+}
+
+
+
+.r-kartu {
+    background: white;
+
+    border: 1px solid #dce3d7;
+    border-radius: 20px;
+
+    padding: 22px 24px 12px;
+
+    box-shadow: 0 4px 16px #24453109;
+}
+
+.r-kartu + .r-kartu {
+    margin-top: 18px;
+}
+
+.r-isi {
+    display: grid;
+
+    grid-template-columns:
+        98px
+        1.5fr
+        1.1fr
+        1fr
+        185px;
+
+    grid-template-areas:
+        "foto id periode harga status"
+        "foto nama periode harga status";
+
+    align-items: center;
+
+    column-gap: 18px;
+
+    color: var(--redup);
+
+    font-size: .87rem;
+}
+
+.r-isi > * {
+    min-width: 0;
+}
+
+
+
+.r-foto {
+    grid-area: foto;
+
+    display: grid;
+    place-items: center;
+
+    width: 100%;
+
+    aspect-ratio: 1 / 1;
+
+    overflow: hidden;
+
+    border-radius: 14px;
+
+    background: #f2f5ee;
+}
+
+.r-foto img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    mix-blend-mode: multiply;
+}
+
+
+
+.r-id {
+    grid-area: id;
+
+    align-self: end;
+}
+
+.r-nama {
+    grid-area: nama;
+
+    align-self: start;
+}
+
+.r-nama h2 {
+    margin: 5px 0;
+
+    font-size: 1.22rem;
+
+    color: var(--utama-gelap);
+}
+
+.r-periode {
+    grid-area: periode;
+}
+
+.r-harga {
+    grid-area: harga;
+}
+
+.r-isi strong {
+    display: block;
+
+    margin-top: 4px;
+
+    color: var(--utama-gelap);
+
+    font-size: 1rem;
+}
+
+.r-harga strong {
+    font: 800 1.2rem/1.3 var(--judul);
+}
+
+
+
+.r-status {
+    grid-area: status;
+
+    justify-self: end;
+
+    padding: 7px 12px;
+
+    border-radius: 18px;
+
+    font-size: .8rem;
+    font-weight: 700;
+
+    text-align: center;
+
+    color: #285d3e;
+
+    background: #e5f2e5;
+}
+
+
+.r-status[data-status="menunggu"] {
+    color: #865306;
+
+    background: #fff0cd;
+}
+
+
+.r-status[data-status="berjalan"] {
+    color: #20596e;
+
+    background: #dff1f7;
+}
+
+
+.r-status[data-status="dibatalkan"] {
+    color: #993a32;
+
+    background: #ffebe8;
+}
+
+
+
+.r-kartu > .alert {
+    margin: 14px 0 0;
+}
+
+.r-bawah {
+    display: grid;
+
+    grid-template-columns: 1fr auto;
+
+    align-items: start;
+
+    margin-top: 16px;
+
+    padding-top: 10px;
+
+    border-top: 1px solid #e4eae2;
+}
+
+
+
+.r-bawah details {
+    grid-area: 1 / 1 / 2 / -1;
+
+    margin: 0;
+    padding: 0;
+
+    border: 0;
+}
+
+.r-bawah summary {
+    width: fit-content;
+
+    min-height: 44px;
+
+    color: var(--utama);
+
+    list-style: none;
+}
+
+.r-bawah summary::-webkit-details-marker {
+    display: none;
+}
+
+.r-bawah details[open] summary svg {
+    transform: rotate(180deg);
+}
+
+
+
+.r-aksi,
+.r-info {
+    grid-area: 1 / 2;
+
+    min-height: 44px;
+
+    z-index: 1;
+}
+
+.r-info {
+    font-size: .87rem;
+
+    color: #486453;
+}
+
+.r-aksi .tombol {
+    font-size: .92rem;
+}
+
+
+
+.r-detail {
+    padding: 14px 18px;
+
+    margin: 10px 0;
+
+    border-radius: 14px;
+
+    background: var(--lembut);
+}
+
+.r-detail h3 {
+    margin: 8px 0;
+
+    font-size: 1.08rem;
+}
+
+.r-detail ul {
+    padding-inline-start: 20px;
+}
+
+
+
+@media (max-width: 980px) {
+
+    .r-isi {
+        grid-template-columns:
+            78px
+            1.4fr
+            1fr
+            165px;
+
+        grid-template-areas:
+            "foto id periode status"
+            "foto nama periode harga";
+
+        column-gap: 12px;
+    }
+
+    .r-harga {
+        text-align: right;
+    }
+
+    .r-status {
+        font-size: .75rem;
+
+        padding: 6px 9px;
+    }
+
+}
+
+
+
+@media (max-width: 800px) {
+
+    .r-filter {
+        display: none;
+    }
+
+    .r-select {
+        display: flex;
+        flex-wrap: wrap;
+
+        align-items: center;
+        justify-content: space-between;
+
+        gap: 8px;
+
+        margin: 14px 0 18px;
+
+        font-size: .88rem;
+    }
+
+    .r-kartu {
+        padding: 16px 14px 9px;
+    }
+
+    .r-isi {
+        grid-template-columns:
+            68px
+            minmax(0, 1fr)
+            minmax(0, 47%);
+
+        grid-template-areas:
+            "id id status"
+            "foto nama nama"
+            "periode periode harga";
+
+        gap: 12px 8px;
+    }
+
+    .r-id,
+    .r-nama {
+        align-self: center;
+    }
+
+    .r-nama h2 {
+        font-size: 1.1rem;
+    }
+
+    .r-isi strong {
+        font-size: .95rem;
+    }
+
+    .r-bawah {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .r-aksi,
+    .r-info {
+        grid-area: 1 / 1;
+
+        flex-wrap: wrap;
+    }
+
+    .r-aksi .tombol {
+        flex: auto;
+
+        padding: 8px;
+
+        font-size: .86rem;
+    }
+
+    .r-bawah details {
+        grid-area: 2 / 1;
+    }
+
+    .r-bawah summary {
+        width: 100%;
+
+        justify-content: space-between;
+    }
+
+}
+
+
+
+@media (max-width: 400px) {
+
+    .r-judul h1 {
+        font-size: 1.45rem;
+    }
+
+    .r-judul .tombol {
+        padding-inline: 9px;
+
+        font-size: .85rem;
+    }
+
+    .r-isi {
+        grid-template-columns:
+            58px
+            1fr
+            48%;
+
+        font-size: .8rem;
+    }
+
+}

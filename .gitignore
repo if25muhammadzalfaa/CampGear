@@ -1,0 +1,117 @@
+# =====================================================
+# KONFIGURASI RAHASIA
+# =====================================================
+
+.env*
+!/.env.example
+
+auth.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+
+# =====================================================
+# COMPOSER DAN PHPMAILER
+# =====================================================
+
+/vendor/
+/composer.phar
+
+# composer.json dan composer.lock tetap masuk GitHub
+
+
+# =====================================================
+# DATABASE
+# =====================================================
+
+*.[sS][qQ][lL]
+*.[sS][qQ][lL].*
+*.dump
+*.sqlite
+*.sqlite3
+
+/database/*
+
+# Hanya menyertakan database final berisi data dummy
+
+!/database/campgear_uji.sql
+
+
+# =====================================================
+# DATA PRIBADI PELANGGAN
+# =====================================================
+
+/public/assets/img/avatar/
+
+/public/uploads/ktp/
+/public/uploads/selfie/
+/public/uploads/verifikasi/
+/public/uploads/bukti-pembayaran/
+
+# Foto produk di public/uploads/ tetap masuk GitHub
+
+
+# =====================================================
+# FILE PENGUJIAN LOKAL
+# =====================================================
+
+tes.php
+test.php
+phpinfo.php
+
+
+# =====================================================
+# FILE LOG DAN ERROR
+# =====================================================
+
+*.log
+*.log.*
+error_log
+
+/logs/
+
+
+# =====================================================
+# FILE CACHE DAN BACKUP
+# =====================================================
+
+*.bak
+*.old
+*.backup
+*.tmp
+*.swp
+*~
+
+/cache/
+/backup/
+/backups/
+
+
+# =====================================================
+# FILE ARSIP
+# =====================================================
+
+*.zip
+*.rar
+*.7z
+*.tar
+*.gz
+
+
+# =====================================================
+# KONFIGURASI EDITOR
+# =====================================================
+
+/.vscode/
+/.idea/
+
+
+# =====================================================
+# FILE SISTEM OPERASI
+# =====================================================
+
+.DS_Store
+Thumbs.db
+desktop.ini

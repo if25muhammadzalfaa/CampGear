@@ -1,0 +1,459 @@
+@import url("produk.css");
+
+.hero {
+    --alas: 60px;
+
+    padding:
+        clamp(26px, 4vw, 54px)
+        clamp(20px, 4vw, 50px)
+        24px;
+
+    border: 1px solid #d6e0ce;
+    border-radius: 26px;
+
+    color: var(--utama-gelap);
+
+    background:
+        url("../img/kemah.png")
+        right bottom calc(var(--alas) - 1px)
+        / 54% auto no-repeat,
+
+        linear-gradient(
+            to top,
+            #24533e var(--alas),
+            transparent var(--alas)
+        ),
+
+        linear-gradient(
+            115deg,
+            #e0eddf,
+            #fff3cf
+        );
+}
+
+.hero h1 {
+    margin: 0;
+    max-width: 56%;
+
+    font-size: clamp(1.95rem, 4.1vw, 3.65rem);
+    line-height: 1.06;
+    letter-spacing: -.045em;
+
+    text-wrap: balance;
+}
+
+.hero p {
+    max-width: min(45%, 40ch);
+
+    margin: 16px 0 30px;
+
+    color: #415b49;
+}
+
+
+
+.hero .filter {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(175px, 22%)
+        auto;
+
+    gap: 10px;
+    padding: 10px;
+
+    border-radius: 18px;
+
+    background: white;
+
+    box-shadow: 0 8px 24px #163e301c;
+}
+
+.hero .filter :is(input, select),
+.bidang label input {
+    width: 100%;
+    min-width: 0;
+
+    border-color: #dbe4da;
+    border-radius: 10px;
+
+    background: #f6f8f4;
+
+    color: var(--teks);
+}
+
+.hero .filter :is(input, select, button) {
+    min-height: 48px;
+}
+
+.hero .filter button {
+    padding-inline: 30px;
+}
+
+
+
+.kategori {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 9px;
+
+    margin: 24px 0 16px;
+}
+
+.kategori button[type="submit"] {
+    border-radius: 24px;
+
+    padding: 9px 17px;
+
+    font: 700 .9rem/1.4
+        "Plus Jakarta Sans",
+        sans-serif;
+}
+
+.kategori button[name="pilih"] {
+    background: white;
+
+    border: 1px solid #d6dfd3;
+
+    color: var(--utama-gelap);
+}
+
+.kategori button[name="pilih"]:hover {
+    border-color: var(--utama);
+}
+
+.kategori button[name="pilih"][aria-pressed="true"] {
+    background: var(--utama);
+
+    color: white;
+
+    border-color: var(--utama);
+}
+
+
+
+details.saring {
+    margin: 0;
+    padding: 0 18px;
+
+    background: white;
+
+    border-radius: 16px;
+
+    color: var(--utama-gelap);
+}
+
+.saring summary {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    min-height: 56px;
+
+    list-style: none;
+
+    font-size: 1.04rem;
+}
+
+.saring summary::-webkit-details-marker {
+    display: none;
+}
+
+.saring summary::after {
+    content: "";
+
+    flex: 0 0 9px;
+
+    height: 9px;
+    margin-left: auto;
+
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+
+    transform: rotate(45deg);
+}
+
+.saring[open] summary::after {
+    transform: rotate(225deg);
+}
+
+
+
+.bidang {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 14px;
+
+    padding-top: 14px;
+
+    border-top: 1px solid var(--garis);
+}
+
+.saring label {
+    margin: 0;
+
+    font-size: .88rem;
+    font-weight: 700;
+}
+
+.bidang label input {
+    margin-top: 6px;
+
+    font-weight: 400;
+}
+
+.bidang .info {
+    grid-column: 1 / -1;
+
+    margin: 0;
+
+    color: var(--utama);
+}
+
+
+
+.terapkan,
+.hasil-alat,
+.estimasi {
+    display: flex;
+    flex-wrap: wrap;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+}
+
+.terapkan {
+    padding: 16px 0;
+}
+
+.terapkan label {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    cursor: pointer;
+}
+
+.terapkan input {
+    width: 18px;
+    height: 18px;
+
+    margin: 0;
+
+    accent-color: var(--utama);
+}
+
+
+
+.hasil-alat {
+    margin: 26px 0 16px;
+
+    color: var(--utama-gelap);
+}
+
+.hasil-alat h2 {
+    margin: 0;
+
+    font-size: 1.5rem;
+}
+
+.hasil-alat a,
+.langkah + p a {
+    font-weight: 700;
+    font-size: .92rem;
+}
+
+.kosong-alat {
+    text-align: center;
+}
+
+
+
+.estimasi {
+    margin-top: 12px;
+    padding-top: 10px;
+
+    border-top: 1px dashed #cad8cb;
+
+    color: var(--utama-gelap);
+
+    font-size: .83rem;
+}
+
+
+
+.ciri,
+.langkah {
+    display: grid;
+
+    gap: 18px;
+}
+
+.ciri {
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+}
+
+.langkah {
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+}
+
+.ciri > div,
+.langkah > div {
+    padding: clamp(16px, 2vw, 24px);
+}
+
+.ciri > div {
+    border-top: 4px solid #98b58b;
+}
+
+.ciri h3 {
+    margin: 0 0 7px;
+
+    color: var(--utama);
+}
+
+.ciri p {
+    margin: 0;
+
+    color: var(--redup);
+}
+
+
+
+.langkah b {
+    display: grid;
+    place-items: center;
+
+    width: 36px;
+    height: 36px;
+
+    margin-bottom: 12px;
+
+    border-radius: 50%;
+
+    background: #ffdf9b;
+
+    color: var(--utama-gelap);
+}
+
+
+
+@media (max-width: 850px) {
+
+    .hero {
+        --alas: 106px;
+    }
+
+    .hero .filter {
+        grid-template-columns:
+            minmax(0, 1fr)
+            auto;
+    }
+
+    .hero .filter > :is(input, .cg-cari) {
+        grid-column: 1 / -1;
+    }
+
+    .bidang,
+    .langkah {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+
+@media (max-width: 660px) {
+
+    .hero {
+        --alas: 122px;
+
+        padding: 24px 14px 14px;
+
+        background-size:
+            95% auto,
+            cover,
+            cover;
+    }
+
+    .hero h1 {
+        max-width: 100%;
+
+        font-size: clamp(1.8rem, 7vw, 2.6rem);
+    }
+
+    .hero p {
+        max-width: 38ch;
+
+        margin: 12px 0 38vw;
+
+        font-size: .93rem;
+    }
+
+    .hero .filter {
+        gap: 6px;
+        padding: 8px;
+    }
+
+    .hero .filter button {
+        padding-inline: 15px;
+    }
+
+    .hero .filter select {
+        padding-inline: 6px;
+
+        font-size: .88rem;
+    }
+
+    .kategori {
+        gap: 6px;
+
+        margin: 16px 0;
+    }
+
+    .kategori button[type="submit"] {
+        padding: 8px 12px;
+
+        font-size: .82rem;
+    }
+
+    details.saring {
+        padding-inline: 12px;
+    }
+
+    .saring summary {
+        font-size: .94rem;
+    }
+
+    .ciri,
+    .langkah {
+        grid-template-columns: 1fr;
+
+        gap: 12px;
+    }
+
+    .terapkan button {
+        width: 100%;
+    }
+
+}
+
+@media (max-width: 430px) {
+
+    .bidang {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+}

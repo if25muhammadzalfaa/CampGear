@@ -1,0 +1,124 @@
+.masuk {
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: 18px;
+}
+
+.masuk main {
+    width: min(930px, 100%);
+    min-width: 0;
+}
+
+.akses {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    background: white;
+    border: 1px solid var(--garis);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 14px 48px #173b2d10;
+}
+
+
+.ilustrasi {
+    padding: 32px;
+
+    background:
+        url("../img/kemah.png")
+        74% bottom / auto 65% no-repeat,
+
+        linear-gradient(
+            125deg,
+            #e0eddf,
+            #fff1c9
+        );
+}
+
+.ilustrasi .logo::before {
+    background: var(--utama);
+}
+
+
+.akses form {
+    min-width: 0;
+    padding: clamp(24px, 4vw, 54px);
+}
+
+.akses h1 {
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+}
+
+.akses p {
+    color: var(--redup);
+    margin: 10px 0 24px;
+}
+
+.akses label {
+    margin: 16px 0 6px;
+}
+
+.akses input,
+.akses button[type="submit"] {
+    width: 100%;
+}
+
+
+.sandi {
+    display: flex;
+    align-items: center;
+    border: 1px solid #c9d6c8;
+    border-radius: 10px;
+}
+
+.sandi input:not([type="hidden"]) {
+    border: none;
+    min-width: 0;
+}
+
+.sandi button {
+    border: 0;
+    background: none;
+    color: var(--utama);
+    cursor: pointer;
+    padding: 0 14px;
+    height: 44px;
+}
+
+.sandi svg {
+    display: block;
+}
+
+.sandi input::-ms-reveal {
+    display: none;
+}
+
+
+.akses button[type="submit"] {
+    margin: 24px 0 16px;
+    min-height: 50px;
+    font-size: 1.05rem;
+}
+
+.akses form a {
+    display: block;
+    text-align: center;
+    font-size: .88rem;
+    font-weight: 700;
+}
+
+
+@media (max-width: 720px) {
+
+    .akses {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 460px;
+        margin: auto;
+    }
+
+    .ilustrasi {
+        height: 152px;
+        background-size: auto 84%, cover;
+        padding: 18px;
+    }
+}

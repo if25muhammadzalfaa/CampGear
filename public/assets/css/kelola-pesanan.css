@@ -1,0 +1,114 @@
+.area-pelanggan .wadah > article.panel:has(a[href^="?id="]) {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    padding: 22px;
+}
+
+.area-pelanggan .wadah > article.panel:has(a[href^="?id="]) > * {
+    margin: 0;
+}
+
+.area-pelanggan .wadah > article.panel:has(a[href^="?id="]) a {
+    margin-left: auto;
+}
+
+
+form.panel:has([name="belum_bayar"]) {
+    border-radius: 20px;
+    color: var(--utama-gelap);
+}
+
+form:has([name="belum_bayar"]) > p:first-of-type strong {
+    display: block;
+    font: 800 1.6rem var(--judul);
+}
+
+form:has([name="belum_bayar"]) fieldset {
+    border-radius: 14px;
+    padding: 16px 20px;
+}
+
+form:has([name="belum_bayar"]) legend {
+    font-size: 1.12rem;
+    color: var(--utama);
+}
+
+form:has([name="belum_bayar"]) fieldset:first-of-type {
+    background: #eef4e9;
+}
+
+fieldset:has(input[name="tgl_mulai"]) label {
+    font-size: .92rem;
+    font-weight: 600;
+}
+
+form:has([name="belum_bayar"]) fieldset + fieldset p {
+    margin-top: 0;
+    font-size: .9rem;
+    color: var(--redup);
+}
+
+
+label:has(> input[name^="qty["]) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 9px 0;
+    margin: 0;
+    border-top: 1px solid var(--garis);
+    font-size: .92rem;
+}
+
+label input[type="number"][name^="qty["] {
+    flex: 0 0 76px;
+    margin: 0;
+    text-align: center;
+}
+
+
+form:has([name="belum_bayar"]) > details {
+    margin-top: 22px;
+    border-color: #ecc9c0;
+    color: #903627;
+    padding: 15px;
+}
+
+form:has([name="belum_bayar"]) > details summary {
+    color: #903627;
+}
+
+form:has([name="belum_bayar"]) > details p {
+    color: var(--teks);
+}
+
+form:has([name="belum_bayar"]) .bahaya {
+    margin-top: 16px;
+}
+
+
+@media (min-width: 860px) {
+    form.panel:has([name="belum_bayar"]) {
+        display: grid;
+
+        grid-template-columns:
+            minmax(0, 1fr)
+            minmax(0, 1.5fr);
+
+        grid-template-rows: repeat(6, auto) 1fr;
+
+        gap: 10px 26px;
+        align-items: start;
+    }
+
+    form:has([name="belum_bayar"]) > * {
+        grid-column: 1;
+    }
+
+    form:has([name="belum_bayar"]) fieldset + fieldset {
+        grid-area: 1 / 2 / 8 / 3;
+        margin: 0;
+    }
+}

@@ -1,0 +1,180 @@
+.inventaris {
+    position: relative;
+    padding-top: 58px;
+    margin-bottom: 14px;
+}
+
+
+.tab {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    gap: 8px;
+}
+
+.tab a,
+.baru summary {
+    display: block;
+    padding: 11px 16px;
+    border-radius: 11px;
+    text-decoration: none;
+    font: 700 .93rem/1.5 var(--judul);
+}
+
+.tab a[aria-current] {
+    background: #dfeeda;
+    color: #17422e;
+}
+
+.tab a:hover {
+    text-decoration: underline;
+}
+
+
+.baru summary {
+    position: absolute;
+    right: 0;
+    top: 0;
+    background: var(--utama);
+}
+
+.baru summary,
+.baru[open] summary {
+    color: white;
+}
+
+.baru summary::before {
+    content: "+ ";
+    font-size: 1rem;
+}
+
+.baru[open] summary::before {
+    content: "− ";
+}
+
+
+.baru form {
+    display: grid;
+    grid-template-columns: repeat(
+        2,
+        minmax(0, 1fr)
+    );
+    gap: 16px;
+}
+
+.baru label,
+.barang details {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.penuh {
+    grid-column: 1 / -1;
+}
+
+
+.barang summary {
+    grid-template-columns:
+        68px
+        minmax(0, 1.6fr)
+        minmax(105px, 1fr)
+        90px
+        auto;
+}
+
+.barang img,
+.tanpa {
+    width: 68px;
+    height: 68px;
+    object-fit: contain;
+    border-radius: 12px;
+    padding: 4px;
+    display: grid;
+    place-items: center;
+    background: #f0f4ed;
+    text-align: center;
+    font-size: .73rem;
+}
+
+.barang summary strong {
+    display: block;
+    margin-top: 4px;
+}
+
+.barang label {
+    margin: 0 0 14px;
+}
+
+.barang form.penuh {
+    border-top: 1px solid var(--garis);
+    padding-top: 16px;
+}
+
+
+input[type="file"] {
+    width: 100%;
+    padding: 6px;
+}
+
+input::file-selector-button {
+    border: 0;
+    padding: 8px 10px;
+    border-radius: 7px;
+    background: var(--lembut);
+    color: var(--utama);
+    cursor: pointer;
+}
+
+
+@media (max-width: 720px) {
+
+    .baru form {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .barang summary {
+        grid-template-columns:
+            52px
+            minmax(0, 1fr)
+            auto;
+    }
+
+    .barang img,
+    .tanpa {
+        width: 52px;
+        height: 52px;
+    }
+
+    .barang summary span:nth-child(3) {
+        grid-column: 1 / 3;
+    }
+
+    .barang .buka {
+        grid-area: 1 / 3;
+    }
+
+    .tab {
+        gap: 2px;
+    }
+
+    .tab a,
+    .baru summary {
+        padding: 11px 9px;
+        font-size: .83rem;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .inventaris {
+        padding-top: 104px;
+    }
+
+    .baru summary {
+        top: 51px;
+        left: 0;
+        text-align: center;
+    }
+}

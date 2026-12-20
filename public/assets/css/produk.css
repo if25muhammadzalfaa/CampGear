@@ -1,0 +1,545 @@
+.grid {
+    display: grid;
+
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(min(100%, 238px), 1fr)
+    );
+
+    gap: clamp(14px, 1.5vw, 20px);
+}
+
+.grid > p:only-child {
+    grid-column: 1 / -1;
+
+    padding: 24px;
+    text-align: center;
+}
+
+
+
+.grid .kartu {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 16px;
+
+    min-width: 0;
+    padding: 12px;
+
+    border: 1px solid #dce3d8;
+    border-radius: 22px;
+
+    background: #fff;
+
+    box-shadow: 0 4px 16px #1935280a;
+}
+
+
+
+.gambar-alat,
+.detail-foto {
+    overflow: hidden;
+    isolation: isolate;
+
+    border-radius: 15px;
+
+    background: linear-gradient(
+        135deg,
+        #eff4ec,
+        #f8f6ee
+    );
+
+    color: var(--redup);
+}
+
+.gambar-alat {
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+    aspect-ratio: 1 / 1;
+
+    padding: 0;
+    border: 0;
+
+    cursor: zoom-in;
+}
+
+.gambar-alat .foto {
+    position: absolute;
+    inset: 0;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    mix-blend-mode: multiply;
+}
+
+
+
+.gambar-alat .foto.kosong {
+    display: grid;
+    place-items: center;
+
+    font-size: .88rem;
+    color: var(--redup);
+}
+
+
+
+.gambar-alat .label,
+.detail-atas .label {
+    padding: 6px 11px;
+
+    border-radius: 16px;
+
+    background: #fffffff5;
+    color: var(--utama);
+
+    font-size: .76rem;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.gambar-alat .label {
+    position: absolute;
+
+    top: 10px;
+    left: 10px;
+
+    z-index: 1;
+
+    max-width: calc(100% - 20px);
+
+    box-shadow: 0 2px 8px #173b2d0d;
+}
+
+
+
+.grid .simpan-favorit {
+    position: absolute;
+
+    top: 22px;
+    right: 22px;
+
+    z-index: 2;
+
+    margin: 0;
+}
+
+.grid .simpan-favorit + .gambar-alat .label {
+    max-width: calc(100% - 72px);
+}
+
+
+
+.info-alat {
+    min-width: 0;
+
+    padding-inline: 5px;
+}
+
+.grid .kartu .info-alat h3 {
+    margin: 0 0 6px;
+    padding: 0;
+
+    min-height: 0;
+
+    color: var(--utama-gelap);
+
+    font: 800 1.18rem/1.3 var(--judul);
+
+    letter-spacing: -.02em;
+}
+
+
+
+.info-alat .harga,
+.tarif-alat {
+    margin: 0;
+
+    color: var(--utama);
+
+    font: 800 1.4rem/1.25 var(--judul);
+}
+
+.harga small,
+.tarif-alat span {
+    color: var(--redup);
+
+    font: 500 .85rem/1.4
+        "Plus Jakarta Sans",
+        sans-serif;
+
+    white-space: nowrap;
+}
+
+
+
+.stok-alat {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 8px;
+
+    margin-top: 8px;
+
+    color: #286346;
+
+    font-size: .83rem;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+
+
+.stok-alat::before {
+    content: "";
+
+    flex: 0 0 8px;
+
+    height: 8px;
+
+    margin-top: calc(.75em - 4px);
+
+    border-radius: 50%;
+
+    background: currentColor;
+}
+
+
+
+.stok-alat:is(
+    [data-stok="1"],
+    [data-stok="2"]
+) {
+    color: #945300;
+}
+
+
+
+.stok-alat[data-stok="0"] {
+    color: #ae3529;
+}
+
+
+
+.lihat-detail-alat {
+    min-height: 40px;
+
+    padding: 0;
+
+    border: 0;
+
+    background: transparent;
+    color: var(--utama);
+
+    font-size: .88rem;
+    font-weight: 600;
+
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    cursor: pointer;
+}
+
+
+
+.aksi-alat {
+    display: grid;
+
+    grid-template-columns: 1fr 1.9fr;
+
+    gap: 8px;
+
+    margin-top: auto;
+}
+
+.aksi-alat > .lihat-detail-alat,
+.aksi-alat > .tombol {
+    min-height: 46px;
+
+    padding: 9px 4px;
+
+    border-radius: 12px;
+
+    font: 600 .95rem/1.3 var(--judul);
+
+    text-align: center;
+    text-decoration: none;
+}
+
+.aksi-alat > .lihat-detail-alat {
+    border: 1px solid #b6cbba;
+
+    background: #fff;
+}
+
+.aksi-alat > .lihat-detail-alat:hover {
+    border-color: var(--utama);
+
+    background: var(--lembut);
+}
+
+
+
+@media (hover: hover)
+    and (prefers-reduced-motion: no-preference) {
+
+    .grid .kartu {
+        transition:
+            transform .2s ease,
+            box-shadow .2s ease;
+    }
+
+    .grid .kartu:hover {
+        transform: translateY(-3px);
+
+        box-shadow: 0 12px 26px #173b2d18;
+    }
+
+}
+
+
+
+.popup-detail-alat {
+    position: fixed;
+    inset: 0;
+
+    width: min(800px, calc(100% - 28px));
+
+    max-height: 90vh;
+    max-height: 90dvh;
+
+    margin: auto;
+    padding: 0;
+
+    border: 0;
+    border-radius: 24px;
+
+    overflow: auto;
+    overscroll-behavior: contain;
+
+    background: #fff;
+    color: var(--teks);
+
+    box-shadow: 0 24px 70px #0d2e2352;
+}
+
+
+
+.popup-detail-alat::backdrop {
+    background: #0a251ba8;
+
+    backdrop-filter: blur(4px);
+}
+
+
+
+.detail-atas {
+    position: sticky;
+    top: 0;
+
+    z-index: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding: 14px 24px;
+
+    background: #fff;
+}
+
+.detail-atas .label {
+    background: #e6f1e3;
+
+    font-size: .82rem;
+}
+
+
+
+.detail-atas button {
+    display: grid;
+    place-items: center;
+
+    flex: 0 0 44px;
+
+    height: 44px;
+
+    padding: 0;
+
+    border: 0;
+    border-radius: 50%;
+
+    background: #f1f4ee;
+    color: var(--utama);
+
+    font-size: 1.65rem;
+    line-height: 1;
+
+    cursor: pointer;
+}
+
+.detail-atas button:hover {
+    background: #dcead8;
+}
+
+
+
+.detail-isi {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1.1fr);
+
+    align-items: center;
+
+    gap: 26px;
+
+    padding: 0 24px 24px;
+}
+
+
+
+.detail-foto {
+    display: grid;
+    place-items: center;
+
+    width: 100%;
+
+    aspect-ratio: 1 / 1;
+}
+
+.detail-foto img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    mix-blend-mode: multiply;
+}
+
+
+
+.detail-data {
+    min-width: 0;
+}
+
+.detail-data h2 {
+    margin: 0 0 10px;
+
+    color: var(--utama-gelap);
+
+    font: 800 clamp(1.4rem, 3vw, 1.85rem)
+        / 1.15 var(--judul);
+}
+
+.tarif-alat {
+    font-size: 1.55rem;
+}
+
+
+
+.detail-data .deskripsi-alat {
+    margin: 18px 0;
+
+    padding-top: 16px;
+
+    border-top: 1px solid var(--garis);
+
+    color: var(--redup);
+
+    font-size: .93rem;
+    line-height: 1.7;
+
+    white-space: pre-line;
+}
+
+
+
+.biaya-alat {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-bottom: 14px;
+    padding: 12px;
+
+    border-radius: 12px;
+
+    background: var(--lembut);
+    color: var(--utama-gelap);
+
+    font-size: .9rem;
+}
+
+
+
+.detail-data .tombol {
+    width: 100%;
+
+    min-height: 48px;
+
+    border-radius: 12px;
+}
+
+
+
+@media (max-width: 650px) {
+
+    .detail-atas {
+        padding: 10px 16px;
+    }
+
+    .detail-isi {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 16px;
+
+        padding: 0 16px 16px;
+    }
+
+    .detail-foto {
+        max-width: min(
+            100%,
+            260px,
+            30dvh
+        );
+
+        justify-self: center;
+    }
+
+}
+
+
+
+@media (max-width: 530px) {
+
+    .grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .grid .kartu {
+        gap: 13px;
+    }
+
+}

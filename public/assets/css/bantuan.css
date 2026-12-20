@@ -1,0 +1,468 @@
+.panduan-judul {
+    display: flex;
+    align-items: center;
+
+    position: relative;
+
+    min-height: 210px;
+    overflow: hidden;
+
+    background: linear-gradient(
+        110deg,
+        #e2efdf,
+        #fff2cf
+    );
+
+    border: 1px solid #d8e2cc;
+    border-radius: 22px;
+
+    color: var(--utama-gelap);
+}
+
+.panduan-judul > div {
+    padding: clamp(24px, 4vw, 42px);
+    width: 60%;
+}
+
+.panduan-judul p {
+    max-width: 44ch;
+
+    margin: 12px 0 0;
+
+    color: #405947;
+}
+
+.panduan-gunung {
+    position: absolute;
+
+    bottom: 0;
+    right: 0;
+
+    width: 48%;
+
+    pointer-events: none;
+}
+
+
+.panduan-nav {
+    display: flex;
+    align-items: center;
+
+    gap: clamp(15px, 4vw, 38px);
+
+    border-bottom: 1px solid var(--garis);
+
+    margin: 12px 0 26px;
+}
+
+.panduan-nav a {
+    padding: 13px 0;
+
+    font-weight: 700;
+    font-size: clamp(.86rem, 2vw, 1rem);
+
+    text-decoration: none;
+
+    color: var(--redup);
+
+    border-bottom: 3px solid transparent;
+
+    margin-bottom: -1px;
+
+    transition:
+        color .2s ease,
+        border-color .2s ease;
+}
+
+.panduan-nav a:is([aria-current], :hover) {
+    color: var(--utama);
+    border-color: var(--utama);
+}
+
+
+.pusat-bantuan {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(265px, 31%);
+
+    gap: clamp(16px, 2.4vw, 28px);
+
+    align-items: start;
+
+    color: var(--utama-gelap);
+}
+
+.pusat-bantuan .panel {
+    margin: 0;
+
+    border-radius: 20px;
+}
+
+.pusat-bantuan p,
+.ketentuan li {
+    color: var(--redup);
+
+    margin: 8px 0 0;
+
+    line-height: 1.75;
+    font-size: .96rem;
+}
+
+.pusat-bantuan h2 {
+    margin: 0;
+
+    font-size: clamp(1.24rem, 2.4vw, 1.55rem);
+}
+
+.pusat-bantuan a {
+    font-weight: 700;
+}
+
+
+.bekal {
+    position: sticky;
+    top: 96px;
+
+    border-radius: 20px;
+
+    padding: clamp(20px, 2.5vw, 28px);
+
+    background: #1d4936;
+    color: white;
+
+    box-shadow: 0 8px 20px #183c2c12;
+}
+
+.bekal .cg-eyebrow {
+    color: #ffda92;
+    margin-bottom: 14px;
+}
+
+.bekal p,
+.bekal ul {
+    color: #e5efe6;
+    font-size: .94rem;
+}
+
+.bekal ul {
+    list-style: none;
+
+    margin: 16px 0;
+    padding: 0;
+}
+
+.bekal li {
+    margin: 10px 0;
+
+    display: flex;
+    gap: 10px;
+}
+
+.bekal li::before {
+    content: "✓";
+
+    color: #ffda92;
+}
+
+.bekal a {
+    display: block;
+
+    color: white;
+
+    padding: 8px 0;
+
+    font-size: .91rem;
+}
+
+.area-pelanggan .bekal a:focus-visible {
+    outline-color: white;
+}
+
+.bekal .tombol {
+    background: #ffda92;
+    color: #173b2d;
+
+    margin-top: 20px;
+    padding: 13px;
+
+    border-radius: 11px;
+
+    font-size: 1rem;
+}
+
+.bekal .tombol:hover {
+    background: #ffe7b9;
+}
+
+.bekal .tombol + a {
+    text-align: center;
+
+    margin-top: 8px;
+    padding-bottom: 0;
+}
+
+
+.alur-sewa {
+    list-style: none;
+    counter-reset: tahap;
+}
+
+.alur-sewa li {
+    position: relative;
+
+    padding-left: 56px;
+
+    counter-increment: tahap;
+}
+
+.alur-sewa li::before {
+    content: counter(tahap);
+
+    position: absolute;
+
+    top: -4px;
+    left: 0;
+
+    display: grid;
+    place-items: center;
+
+    width: 38px;
+    height: 38px;
+
+    border-radius: 50%;
+
+    background: #e6f1e0;
+    color: var(--utama);
+
+    font: 800 1.12rem var(--judul);
+}
+
+.alur-sewa li:not(:last-child) {
+    padding-bottom: 25px;
+}
+
+.alur-sewa li:not(:last-child)::after {
+    content: "";
+
+    position: absolute;
+
+    left: 18px;
+    top: 40px;
+    bottom: 3px;
+
+    border-left: 2px dotted #cdddc6;
+}
+
+
+.ketentuan section + section {
+    padding-top: 22px;
+    margin-top: 22px;
+
+    border-top: 1px solid var(--garis);
+}
+
+.ketentuan section:target h2 {
+    text-decoration: underline #f7ce81 4px;
+    text-underline-offset: 5px;
+}
+
+.ketentuan ul {
+    margin-top: 10px;
+}
+
+.ketentuan li::marker {
+    color: var(--utama);
+}
+
+
+.tanya {
+    min-width: 0;
+}
+
+.pencari-faq label {
+    font-weight: 700;
+    margin-top: 0;
+}
+
+.pencari-faq input[type="search"] {
+    width: 100%;
+
+    border-radius: 12px;
+
+    padding: 14px 16px;
+
+    transition:
+        border-color .2s ease,
+        box-shadow .2s ease;
+}
+
+.pencari-faq input[type="search"]:focus {
+    border-color: var(--utama);
+
+    box-shadow: 0 0 0 3px #24543e1a;
+}
+
+#hasil-faq {
+    font-size: .88rem;
+    color: var(--redup);
+
+    margin-top: 10px;
+}
+
+#hasil-faq:empty {
+    display: none;
+}
+
+
+.tanya h2 {
+    margin: 26px 0 12px;
+}
+
+.tanya details {
+    background: white;
+
+    padding: 0;
+
+    border-radius: 14px;
+
+    transition:
+        border-color .2s ease,
+        box-shadow .2s ease;
+}
+
+.tanya details:hover {
+    border-color: #a3bfa7;
+}
+
+.tanya details[open] {
+    border-color: #a3bfa7;
+
+    box-shadow: 0 4px 12px #183c2c08;
+}
+
+.tanya summary {
+    padding: 16px 19px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 16px;
+
+    line-height: 1.4;
+    font-size: 1.06rem;
+
+    list-style: none;
+}
+
+.tanya summary::-webkit-details-marker {
+    display: none;
+}
+
+.tanya summary::after {
+    content: "+";
+
+    flex-shrink: 0;
+
+    font-size: 1.5rem;
+    line-height: 1;
+
+    color: var(--utama);
+}
+
+.tanya details[open] summary::after {
+    content: "−";
+}
+
+.tanya details p {
+    padding: 0 19px 16px;
+    margin: 0;
+}
+
+.tanya details[open] p {
+    animation: jawabanMasuk .2s ease;
+}
+
+@keyframes jawabanMasuk {
+
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+@media (max-width: 760px) {
+
+    .pusat-bantuan {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .bekal {
+        position: static;
+    }
+
+    .panduan-judul > div {
+        width: 72%;
+    }
+
+    .panduan-gunung {
+        width: 39%;
+    }
+
+    .panduan-nav {
+        margin: 4px 0 18px;
+    }
+}
+
+
+@media (max-width: 550px) {
+
+    .panduan-judul > div {
+        width: 100%;
+
+        padding: 20px 20px 29%;
+    }
+
+    .panduan-gunung {
+        width: 76%;
+    }
+
+    .panduan-judul p {
+        font-size: .9rem;
+    }
+
+    .alur-sewa li {
+        padding-left: 40px;
+    }
+
+    .alur-sewa li::before {
+        width: 30px;
+        height: 30px;
+
+        top: 0;
+
+        font-size: .98rem;
+    }
+
+    .alur-sewa li:not(:last-child)::after {
+        top: 35px;
+        left: 14px;
+    }
+
+    .pusat-bantuan p,
+    .ketentuan li {
+        font-size: .91rem;
+    }
+
+    .tanya summary {
+        padding: 14px;
+    }
+}
