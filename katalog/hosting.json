@@ -1,0 +1,15 @@
+{
+    "versi": 1,
+    "barang": [
+        {
+            "id_hosting": 13,
+            "nama_alat": "Kursi Outdoor",
+            "kategori": "Tenda",
+            "deskripsi": "Untuk bersantai sambil melihat pemandangan",
+            "harga_per_hari": 10000,
+            "stok_total": 15,
+            "foto": "b83d5c8a4c87a435.jpg",
+            "sha256": "753bf3327f68e8fb6e706a2c150e84d426009f075e17046de6f893787c5727be"
+        }
+    ]
+}

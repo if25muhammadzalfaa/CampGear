@@ -528,3 +528,16 @@ INSERT INTO pembayaran (
 
 
 COMMIT;
+
+SET NAMES utf8mb4;
+START TRANSACTION;
+
+-- Tambahan katalog hosting #13
+INSERT INTO kategori (nama_kategori)
+SELECT 'Tenda' FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM kategori WHERE nama_kategori = 'Tenda');
+INSERT INTO alat (id_kategori, nama_alat, deskripsi, foto, harga_per_hari, stok_total, aktif)
+SELECT k.id_kategori, 'Kursi Outdoor', 'Untuk bersantai sambil melihat pemandangan', 'b83d5c8a4c87a435.jpg', 10000, 15, 1
+FROM kategori k LEFT JOIN alat a ON (a.nama_alat = 'Kursi Outdoor' OR a.foto = 'b83d5c8a4c87a435.jpg')
+WHERE k.nama_kategori = 'Tenda' AND a.id_alat IS NULL;
+
+COMMIT;
