@@ -363,55 +363,50 @@ include __DIR__ . '/partials/header.php';
 
 <form
     class="katalog"
-    action="index.php#cari"
+    action="index.php#hasil"
     method="get"
 >
 
     <section class="hero">
 
-        <h1>
-            Sewa Alat Camping, Tinggal Booking
-        </h1>
+        <div class="jalur-cari">
+            <div class="pencarian-atas" id="cari" role="search">
+                <svg
+                    aria-hidden="true"
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                >
+                    <circle cx="10.5" cy="10.5" r="7.5"/>
+                    <path d="m16 16 5 5"/>
+                </svg>
 
-        <p>
-            Pilih alat, tentukan tanggal, dan cek stok
-            sebelum berangkat.
-        </p>
+                <input
+                    type="search"
+                    name="q"
+                    value="<?= e($q) ?>"
+                    aria-label="Cari alat"
+                    placeholder="Cari tenda, carrier, kompor…"
+                    enterkeyhint="search"
+                >
 
-        <div class="filter" id="cari">
+                <button type="submit">Cari</button>
+            </div>
+        </div>
 
-            <input
-                type="search"
-                name="q"
-                value="<?= e($q) ?>"
-                aria-label="Cari alat"
-                placeholder="Cari tenda, carrier, kompor…"
-            >
+        <div class="banner-katalog">
+            <h1>
+                Sewa Alat Camping, Tinggal Booking
+            </h1>
 
-            <select
-                name="urut"
-                aria-label="Urutkan alat"
-            >
-
-                <?php foreach ($opsi as $key => $teks): ?>
-
-                    <option
-                        value="<?= $key ?>"
-                        <?= $urut === $key ? 'selected' : '' ?>
-                    >
-
-                        <?= e($teks) ?>
-
-                    </option>
-
-                <?php endforeach; ?>
-
-            </select>
-
-            <button type="submit">
-                Cari
-            </button>
-
+            <p>
+                Pilih alat, tentukan tanggal, dan cek stok
+                sebelum berangkat.
+            </p>
         </div>
 
     </section>
@@ -594,7 +589,6 @@ include __DIR__ . '/partials/header.php';
 
             <button
                 type="submit"
-                formaction="index.php#hasil"
             >
 
                 Terapkan filter
@@ -605,31 +599,69 @@ include __DIR__ . '/partials/header.php';
 
     </details>
 
+    <div class="hasil-alat" id="hasil">
+
+        <h2>
+
+            <?= $error !== ''
+                ? 'Periksa filter'
+                : count($daftar)
+                    . ($hanyaFavorit ? ' alat favorit' : ' alat')
+            ?>
+
+            <?= $q !== ''
+                ? 'untuk “' . e($q) . '”'
+                : ''
+            ?>
+
+        </h2>
+
+        <a href="index.php#cari">
+            Reset filter
+        </a>
+
+        <div class="urut-alat">
+            <svg
+                aria-hidden="true"
+                width="19"
+                height="19"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.9"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+            >
+                <path d="M7 20V4m-4 4 4-4 4 4m6-4v16m-4-4 4 4 4-4"/>
+            </svg>
+            <select
+                name="urut"
+                aria-label="Urutkan alat"
+                onchange="this.form.requestSubmit()"
+            >
+
+                <?php foreach ($opsi as $key => $teks): ?>
+
+                    <option
+                        value="<?= $key ?>"
+                        <?= $urut === $key ? 'selected' : '' ?>
+                    >
+
+                        <?= e($teks) ?>
+
+                    </option>
+
+                <?php endforeach; ?>
+
+            </select>
+            <noscript>
+                <button type="submit">Urutkan</button>
+            </noscript>
+        </div>
+
+    </div>
+
 </form>
-
-
-<div class="hasil-alat" id="hasil">
-
-    <h2>
-
-        <?= $error !== ''
-            ? 'Periksa filter'
-            : count($daftar)
-                . ($hanyaFavorit ? ' alat favorit' : ' alat')
-        ?>
-
-        <?= $q !== ''
-            ? 'untuk “' . e($q) . '”'
-            : ''
-        ?>
-
-    </h2>
-
-    <a href="index.php#cari">
-        Reset filter
-    </a>
-
-</div>
 
 
 <?php if ($error !== ''): ?>

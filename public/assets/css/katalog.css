@@ -1,76 +1,169 @@
 @import url("produk.css");
 
-.hero {
-    --alas: 60px;
+/* Halaman katalog saja. Menu dan pencarian berbagi warna latar. */
+.area-pelanggan .wadah {
+    padding-top: 0;
+}
 
-    padding:
-        clamp(26px, 4vw, 54px)
-        clamp(20px, 4vw, 50px)
-        24px;
+.navbar {
+    border-bottom-color: #173b2d;
+}
 
+.jalur-cari {
+    position: relative;
+    padding: 10px 0 18px;
+    margin-bottom: clamp(16px, 2vw, 28px);
+}
+
+/* Perluas latar tanpa memotong daftar saran pencarian. */
+.jalur-cari::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #173b2d;
+    box-shadow: 0 0 0 100vmax #173b2d;
+    clip-path: inset(0 -100vmax);
+}
+
+.pencarian-atas {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: min(100%, 820px);
+    margin-inline: auto;
+    padding: 3px;
+    border-radius: 999px;
+    background: white;
+    box-shadow: 0 3px 9px #071b1226;
+}
+
+.pencarian-atas:focus-within {
+    outline: 3px solid #ffda8a;
+    outline-offset: 3px;
+}
+
+.pencarian-atas > svg {
+    position: absolute;
+    left: 18px;
+    z-index: 1;
+    pointer-events: none;
+    color: var(--redup);
+}
+
+/* pelanggan.js membungkus input di dalam .cg-cari saat JavaScript aktif. */
+.pencarian-atas > :is(.cg-cari, input) {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.pencarian-atas .cg-cari {
+    position: static;
+}
+
+.pencarian-atas input[type="search"],
+.pencarian-atas input[type="search"]:focus {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    margin: 0;
+    padding: 8px 12px 8px 47px;
+    border: none;
+    border-radius: 999px 0 0 999px;
+    outline: none;
+    box-shadow: none;
+    text-overflow: ellipsis;
+    font-size: 1rem;
+}
+
+.pencarian-atas input::placeholder {
+    color: #576a60;
+}
+
+.pencarian-atas button[type="submit"] {
+    flex: none;
+    padding-inline: 32px;
+    border-radius: 0 999px 999px 0;
+    color: var(--utama-gelap);
+    background: #ffda8a;
+    font-weight: 800;
+}
+
+.pencarian-atas button[type="submit"]:hover {
+    background: #ffca5d;
+}
+
+.pencarian-atas button[type="submit"]:focus-visible {
+    outline: 2px solid var(--utama-gelap);
+    outline-offset: -4px;
+}
+
+.banner-katalog {
+    padding: clamp(28px, 3.8vw, 52px) clamp(20px, 4vw, 50px);
     border: 1px solid #d6e0ce;
     border-radius: 26px;
-
     color: var(--utama-gelap);
+    background: linear-gradient(115deg, #e0eddf, #fff3cf);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
 
-    background:
-        url("../img/kemah.png")
-        right bottom calc(var(--alas) - 1px)
-        / 54% auto no-repeat,
-
-        linear-gradient(
-            to top,
-            #24533e var(--alas),
-            transparent var(--alas)
-        ),
-
-        linear-gradient(
-            115deg,
-            #e0eddf,
-            #fff3cf
-        );
+.banner-katalog::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 46%;
+    z-index: -1;
+    background: url("../img/kemah.png") right bottom / 100% auto no-repeat;
+    mask-image: linear-gradient(to right, transparent, black 14%);
 }
 
 .hero h1 {
     margin: 0;
     max-width: 56%;
-
     font-size: clamp(1.95rem, 4.1vw, 3.65rem);
     line-height: 1.06;
     letter-spacing: -.045em;
-
     text-wrap: balance;
 }
 
 .hero p {
     max-width: min(45%, 40ch);
-
-    margin: 16px 0 30px;
-
+    margin: 16px 0 0;
     color: #415b49;
 }
 
-
-
-.hero .filter {
-    display: grid;
-
-    grid-template-columns:
-        minmax(0, 1fr)
-        minmax(175px, 22%)
-        auto;
-
-    gap: 10px;
-    padding: 10px;
-
-    border-radius: 18px;
-
-    background: white;
-
-    box-shadow: 0 8px 24px #163e301c;
+.hasil-alat h2 {
+    min-width: 0;
 }
 
-.hero .filter :is(input, select),
+.hasil-alat > a {
+    margin-left: auto;
+    margin-right: 8px;
+}
+
+.urut-alat {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 100%;
+}
+
+.urut-alat svg {
+    position: absolute;
+    left: 14px;
+    pointer-events: none;
+}
+
+.urut-alat select {
+    padding-left: 40px;
+    border-color: var(--garis);
+    border-radius: 14px;
+    font-size: .9rem;
+    color: var(--utama-gelap);
+}
+
 .bidang label input {
     width: 100%;
     min-width: 0;
@@ -82,16 +175,6 @@
 
     color: var(--teks);
 }
-
-.hero .filter :is(input, select, button) {
-    min-height: 48px;
-}
-
-.hero .filter button {
-    padding-inline: 30px;
-}
-
-
 
 .kategori {
     display: flex;
@@ -351,20 +434,6 @@ details.saring {
 
 @media (max-width: 850px) {
 
-    .hero {
-        --alas: 106px;
-    }
-
-    .hero .filter {
-        grid-template-columns:
-            minmax(0, 1fr)
-            auto;
-    }
-
-    .hero .filter > :is(input, .cg-cari) {
-        grid-column: 1 / -1;
-    }
-
     .bidang,
     .langkah {
         grid-template-columns:
@@ -377,44 +446,54 @@ details.saring {
 
 @media (max-width: 660px) {
 
-    .hero {
-        --alas: 122px;
+    .jalur-cari {
+        padding: 9px 0 13px;
+    }
 
-        padding: 24px 14px 14px;
+    .pencarian-atas > svg {
+        left: 13px;
+        width: 19px;
+    }
 
-        background-size:
-            95% auto,
-            cover,
-            cover;
+    .pencarian-atas input[type="search"] {
+        padding-inline: 36px 6px;
+    }
+
+    .pencarian-atas button[type="submit"] {
+        padding-inline: 18px;
+    }
+
+    .banner-katalog {
+        padding: 24px 18px 43vw;
+        border-radius: 20px;
+    }
+
+    .banner-katalog::before {
+        left: 0;
+        mask-image: none;
     }
 
     .hero h1 {
         max-width: 100%;
-
         font-size: clamp(1.8rem, 7vw, 2.6rem);
     }
 
     .hero p {
         max-width: 38ch;
-
-        margin: 12px 0 38vw;
-
+        margin-top: 12px;
         font-size: .93rem;
     }
 
-    .hero .filter {
-        gap: 6px;
-        padding: 8px;
+    .hasil-alat > a {
+        margin-right: 0;
     }
 
-    .hero .filter button {
-        padding-inline: 15px;
+    .urut-alat {
+        width: 100%;
     }
 
-    .hero .filter select {
-        padding-inline: 6px;
-
-        font-size: .88rem;
+    .urut-alat select {
+        flex: 1;
     }
 
     .kategori {
