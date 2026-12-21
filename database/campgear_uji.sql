@@ -297,149 +297,28 @@ INSERT INTO pelanggan (
 );
 
 
-INSERT INTO kategori (
-    id_kategori,
-    nama_kategori
-) VALUES
+-- CAMPGEAR KATALOG 2 MULAI
+INSERT INTO kategori (id_kategori, nama_kategori) VALUES
     (1, 'Tenda'),
-    (2, 'Tas & Carrier'),
+    (2, CONVERT(X'54617320262043617272696572' USING utf8mb4)),
     (3, 'Perlengkapan Tidur'),
     (4, 'Peralatan Masak'),
     (5, 'Penerangan');
 
-
-INSERT INTO alat (
-    id_alat,
-    id_kategori,
-    nama_alat,
-    deskripsi,
-    foto,
-    harga_per_hari,
-    stok_total,
-    aktif
-) VALUES
-
-(
-    1,
-    1,
-    'Tenda Dome 4 Orang',
-    NULL,
-    '412477f8a13a120e.jpg',
-    60000,
-    5,
-    1
-),
-
-(
-    2,
-    1,
-    'Tenda Dome 2 Orang',
-    NULL,
-    '2bcefeb5d0a98230.jpg',
-    40000,
-    6,
-    1
-),
-
-(
-    3,
-    2,
-    'Carrier 60L',
-    NULL,
-    '6042076e95692775.jpg',
-    35000,
-    8,
-    1
-),
-
-(
-    4,
-    3,
-    'Sleeping Bag',
-    NULL,
-    '96102851a4e59a89.jpg',
-    15000,
-    12,
-    1
-),
-
-(
-    5,
-    3,
-    'Matras Gulung',
-    NULL,
-    'ac4e70a611e9d068.jpg',
-    8000,
-    15,
-    1
-),
-
-(
-    6,
-    4,
-    'Kompor Portable',
-    NULL,
-    'eb6af2094ab5ae81.jpg',
-    15000,
-    7,
-    1
-),
-
-(
-    7,
-    4,
-    'Nesting Set',
-    NULL,
-    '097c152dc58101da.jpg',
-    10000,
-    9,
-    1
-),
-
-(
-    8,
-    5,
-    'Headlamp',
-    'Lampu kepala untuk menerangi jalan atau mencari barang di dalam tenda. Kedua tangan tetap bebas saat digunakan.',
-    'ff5ba4d820a39c3f.jpg',
-    10000,
-    10,
-    1
-),
-
-(
-    9,
-    5,
-    'Lampu Tenda LED',
-    NULL,
-    'a359d5ed73e9f2fb.jpg',
-    8000,
-    10,
-    1
-),
-
-(
-    11,
-    1,
-    'Flysheet',
-    '',
-    '4ce98017372fbd1c.jpg',
-    10000,
-    10,
-    1
-),
-
-(
-    12,
-    2,
-    'Carrier 45L',
-    'Cocok untuk 2-3 hari',
-    'c98ebf7a273e2275.jpg',
-    30000,
-    6,
-    1
-);
-
+INSERT INTO alat (id_alat, id_kategori, nama_alat, deskripsi, foto, harga_per_hari, stok_total, aktif) VALUES
+    (1, 1, 'Tenda Dome 4 Orang', NULL, '412477f8a13a120e.jpg', 60000, 5, 1),
+    (2, 1, 'Tenda Dome 2 Orang', NULL, '2bcefeb5d0a98230.jpg', 40000, 6, 1),
+    (3, 2, 'Carrier 60L', NULL, '6042076e95692775.jpg', 35000, 8, 1),
+    (4, 3, 'Sleeping Bag', NULL, '96102851a4e59a89.jpg', 15000, 12, 1),
+    (5, 3, 'Matras Gulung', NULL, 'ac4e70a611e9d068.jpg', 8000, 15, 1),
+    (6, 4, 'Kompor Portable', NULL, 'eb6af2094ab5ae81.jpg', 15000, 7, 1),
+    (7, 4, 'Nesting Set', NULL, '097c152dc58101da.jpg', 10000, 9, 1),
+    (8, 5, 'Headlamp', 'Lampu kepala untuk menerangi jalan atau mencari barang di dalam tenda. Kedua tangan tetap bebas saat digunakan.', 'ff5ba4d820a39c3f.jpg', 10000, 10, 1),
+    (9, 5, 'Lampu Tenda LED', NULL, 'a359d5ed73e9f2fb.jpg', 8000, 10, 1),
+    (11, 1, 'Flysheet', '', '4ce98017372fbd1c.jpg', 10000, 10, 1),
+    (12, 2, 'Carrier 45L', 'Cocok untuk 2-3 hari', 'c98ebf7a273e2275.jpg', 30000, 6, 1),
+    (13, 1, 'Kursi Outdoor', 'Untuk bersantai sambil melihat pemandangan', 'b83d5c8a4c87a435.jpg', 10000, 15, 1);
+-- CAMPGEAR KATALOG 2 SELESAI
 
 
 INSERT INTO favorit_alat (
