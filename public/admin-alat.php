@@ -44,6 +44,19 @@ $angka = static function (string $k) use ($teks): int {
 
 $aksi = $teks('aksi');
 
+// Fitur ini mati sampai diaktifkan secara eksplisit di .env hosting.
+$kirimKatalog = envCampGear('CG_KIRIM_KATALOG') === '1';
+$statusGit = $_SESSION['cg_katalog'] ?? '';
+unset($_SESSION['cg_katalog']);
+
+$terbitkan = static function (int $idPrioritas = 0) use ($db): string {
+    try {
+        return SinkronKatalog::kirim($db, $idPrioritas);
+    } catch (Throwable $e) {
+        return 'GitHub belum diperbarui. Periksa file SinkronKatalog.php di hosting.';
+    }
+};
+
 $id = $angka('id_alat');
 
 $nama = $teks('nama');
@@ -89,6 +102,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 
         cekAdmin();
+
+        if ($kirimKatalog && $aksi === 'kirim_katalog') {
+            $_SESSION['cg_katalog'] = $terbitkan();
+            header('Location: admin-alat.php#sinkron-katalog', true, 303);
+            exit;
+        }
 
 
         if (
@@ -391,6 +410,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $foto->hapus($fotoLama);
         }
 
+        // Sesudah commit. Gangguan GitHub tidak membatalkan penyimpanan barang.
+        if ($kirimKatalog) {
+            $pesan .= ' ' . $terbitkan($id);
+        }
         $_SESSION['pesan'] = $pesan;
 
         header(
@@ -471,6 +494,24 @@ ringkasan([
 
 <?php endif; ?>
 
+
+<?php if ($kirimKatalog): ?>
+    <details id="sinkron-katalog" style="margin:0 0 16px" <?= $statusGit !== '' ? 'open' : '' ?>>
+        <summary style="cursor:pointer;font-weight:700">Sinkronisasi katalog otomatis</summary>
+        <p>Barang baru, perubahan harga, stok, deskripsi, foto, serta status aktif
+            dikirim ke GitHub setelah disimpan. Menonaktifkan barang menyembunyikannya
+            dari katalog. Data dan foto yang sudah dikirim tetap ada di repositori publik.
+            Gunakan tombol ini saat pertama kali atau untuk mengulang kiriman tertunda.</p>
+        <?php if ($statusGit !== ''): ?>
+            <p role="status"><?= e($statusGit) ?></p>
+        <?php endif; ?>
+        <form method="post">
+            <?= tokenAdmin() ?>
+            <input type="hidden" name="aksi" value="kirim_katalog">
+            <button type="submit">Sinkronkan katalog sekarang</button>
+        </form>
+    </details>
+<?php endif; ?>
 
 <section class="inventaris">
 
