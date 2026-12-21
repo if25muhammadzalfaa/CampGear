@@ -1,6 +1,6 @@
 {
     "versi": 2,
-    "revisi": 2,
+    "revisi": 3,
     "barang": [
         {
             "id_hosting": 1,
@@ -154,7 +154,7 @@
             "stok_total": 15,
             "foto": "b83d5c8a4c87a435.jpg",
             "sha256": "753bf3327f68e8fb6e706a2c150e84d426009f075e17046de6f893787c5727be",
-            "aktif": 0,
+            "aktif": 1,
             "foto_awal": "b83d5c8a4c87a435.jpg",
             "hash_awal": "f964699259352850bd42847cda40e74ee20eaf3c977ff07864ae1e165b8e7135"
         }
