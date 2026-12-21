@@ -183,6 +183,7 @@ merepresentasikan entitas dalam aplikasi.
 | `DetailTransaksi` | Mengelola rincian barang dalam transaksi |
 | `Database` | Mengelola koneksi database |
 | `SewaService` | Mengelola proses pembuatan pesanan |
+| `PembatasLogin` | Membatasi percobaan masuk untuk admin dan pelanggan |
 
 ### 2. Encapsulation
 
@@ -452,6 +453,7 @@ campgear/
 │   │
 │   └── proses/
 │       ├── KesepakatanPengambilan.php
+│       ├── PembatasLogin.php
 │       ├── PenyimpananFoto.php
 │       ├── sesi_pelanggan.php
 │       └── SewaService.php
@@ -495,7 +497,7 @@ perintah `composer install`.
 
 ## Struktur Database
 
-CampGear menggunakan database relasional dengan 10 tabel utama.
+CampGear menggunakan database relasional dengan 11 tabel, termasuk tabel pembatasan percobaan login.
 
 | No. | Nama Tabel | Fungsi |
 |---:|---|---|
@@ -509,6 +511,7 @@ CampGear menggunakan database relasional dengan 10 tabel utama.
 | 8 | `favorit_alat` | Menyimpan alat favorit pelanggan |
 | 9 | `reset_password` | Menyimpan hash token pemulihan kata sandi |
 | 10 | `verifikasi_sewa` | Menyimpan foto verifikasi penyewaan |
+| 11 | `batas_login` | Mencatat jumlah percobaan masuk yang gagal dan batas waktu pembatasan |
 
 ### Relasi Database
 
@@ -524,7 +527,14 @@ erDiagram
     ALAT ||--o{ FAVORIT_ALAT : dipilih
     PELANGGAN ||--o| RESET_PASSWORD : meminta
     TRANSAKSI ||--o| VERIFIKASI_SEWA : memiliki
+    BATAS_LOGIN {
+        char kunci PK
+        smallint gagal
+        bigint sampai
+    }
 ```
+
+Tabel `batas_login` berdiri sendiri tanpa foreign key. Sistem menyimpan hash pengenal akun dan alamat IP secara terpisah untuk setiap peran.
 
 ### File Database
 
@@ -539,7 +549,7 @@ lokal maupun hosting.
 
 | Data | Jumlah |
 |---|---:|
-| Tabel database | 10 |
+| Tabel database | 11 |
 | Akun Admin | 1 |
 | Akun Pelanggan | 1 |
 | Kategori | 5 |
@@ -819,7 +829,7 @@ Gunakan database kosong untuk instalasi awal.
 3. Klik **Choose File**.
 4. Pilih file `database/campgear_uji.sql`.
 5. Klik **Import**.
-6. Pastikan seluruh 10 tabel berhasil dibuat.
+6. Pastikan seluruh 11 tabel berhasil dibuat.
 
 Apabila aplikasi sudah berjalan menggunakan database
 yang sama, proses pembuatan dan import database dapat dilewati.
@@ -985,6 +995,7 @@ pengembangan aplikasi.
 | Verifikasi Password | `password_verify()` |
 | Prepared Statement | PDO |
 | Perlindungan CSRF | Token formulir |
+| Pembatasan percobaan login | `PembatasLogin` menerapkan jeda 60 detik setelah 5 kegagalan per akun atau 30 kegagalan per alamat IP untuk peran yang sama. |
 | Pengamanan Output HTML | `htmlspecialchars()` |
 | Manajemen Session | PHP Session |
 | Regenerasi Session | `session_regenerate_id()` |
@@ -1133,7 +1144,7 @@ dan dapat digunakan sebelum masa berlaku token berakhir.
 | Library Email | PHPMailer |
 | Dependency Manager | Composer |
 | Jumlah Role | 2 |
-| Jumlah Tabel Database | 10 |
+| Jumlah Tabel Database | 11 |
 | Jumlah Kategori Awal | 5 |
 | Jumlah Perlengkapan Awal | 11 |
 
