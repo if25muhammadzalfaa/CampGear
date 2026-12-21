@@ -4,7 +4,6 @@ require __DIR__ . '/../bootstrap.php';
 
 header('Cache-Control: no-store');
 
-
 $daftar = ($_GET['mode'] ?? '') === 'daftar';
 
 $dariSewa = ($_GET['sewa'] ?? '') === '1';
@@ -22,14 +21,16 @@ if ($pilihan) {
     $tujuan .= '?' . http_build_query($pilihan);
 }
 
-
 if (isset($_SESSION['pelanggan_id'])) {
 
-    header('Location: ' . $tujuan, true, 303);
+    header(
+        'Location: ' . $tujuan,
+        true,
+        303
+    );
 
     exit;
 }
-
 
 $parameter = $dariSewa
     ? ['sewa' => 1] + $pilihan
@@ -42,7 +43,6 @@ if ($parameter) {
     $tautanLupa .= '?'
         . http_build_query($parameter);
 }
-
 
 if (!$daftar) {
 
@@ -57,12 +57,10 @@ if ($parameter) {
         . http_build_query($parameter);
 }
 
-
 $nama = '';
 $email = '';
 $noHp = '';
 $error = '';
-
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
@@ -92,10 +90,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         try {
 
-            $repo = new PelangganRepository(
-                Database::koneksi()
-            );
+            $db = Database::koneksi();
 
+            $repo = new PelangganRepository($db);
 
             if ($daftar) {
 
@@ -113,20 +110,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             } else {
 
+                $pembatas = new PembatasLogin($db);
 
-                $id = $repo->periksaLogin(
+                $id = $pembatas->coba(
+                    'pelanggan',
                     $email,
-                    $sandi
+                    static fn($alamat) =>
+                        $repo->periksaLogin(
+                            $alamat,
+                            $sandi
+                        )
                 );
-
-                if ($id === null) {
-
-                    throw new DomainException(
-                        'Email atau kata sandi salah.'
-                    );
-                }
             }
-
 
             session_regenerate_id(true);
 
@@ -156,16 +151,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } catch (Throwable $e) {
 
             error_log(
-                'CampGear: proses akun gagal ('
+                'CampGear akun pelanggan '
                 . get_class($e)
-                . ').'
             );
 
             $error = 'Akun belum dapat diproses. Silakan coba lagi.';
         }
     }
 }
-
 
 $judul = $daftar
     ? 'Daftar pelanggan'
@@ -175,9 +168,7 @@ include __DIR__ . '/partials/header.php';
 
 ?>
 
-
 <section class="panel akun-panel">
-
 
     <h1>
 
@@ -187,7 +178,6 @@ include __DIR__ . '/partials/header.php';
         ?>
 
     </h1>
-
 
     <?php if ($dariSewa): ?>
 
@@ -202,7 +192,6 @@ include __DIR__ . '/partials/header.php';
 
     <?php endif; ?>
 
-
     <?php if ($error !== ''): ?>
 
         <p
@@ -216,16 +205,13 @@ include __DIR__ . '/partials/header.php';
 
     <?php endif; ?>
 
-
     <form method="post">
-
 
         <input
             type="hidden"
             name="csrf"
             value="<?= e(tokenPelanggan()) ?>"
         >
-
 
         <?php if ($daftar): ?>
 
@@ -246,7 +232,6 @@ include __DIR__ . '/partials/header.php';
 
         <?php endif; ?>
 
-
         <label>
 
             Email
@@ -255,13 +240,15 @@ include __DIR__ . '/partials/header.php';
                 type="email"
                 name="email"
                 maxlength="100"
-                autocomplete="<?= $daftar ? 'email' : 'username' ?>"
+                autocomplete="<?= $daftar
+                    ? 'email'
+                    : 'username'
+                ?>"
                 value="<?= e($email) ?>"
                 required
             >
 
         </label>
-
 
         <?php if ($daftar): ?>
 
@@ -283,7 +270,6 @@ include __DIR__ . '/partials/header.php';
             </label>
 
         <?php endif; ?>
-
 
         <label for="sandi">
 
@@ -308,7 +294,6 @@ include __DIR__ . '/partials/header.php';
                 required
             >
 
-
             <button
                 type="button"
                 id="lihat-sandi"
@@ -325,7 +310,6 @@ include __DIR__ . '/partials/header.php';
 
         <?php if ($daftar): ?>
 
-
             <small id="petunjuk-sandi">
 
                 Minimal 8 karakter, maksimal 72 byte.
@@ -333,7 +317,6 @@ include __DIR__ . '/partials/header.php';
             </small>
 
         <?php else: ?>
-
 
             <a
                 class="lupa-sandi"
@@ -345,7 +328,6 @@ include __DIR__ . '/partials/header.php';
             </a>
 
         <?php endif; ?>
-
 
         <button
             type="submit"
@@ -360,7 +342,6 @@ include __DIR__ . '/partials/header.php';
         </button>
 
     </form>
-
 
     <p class="akun-ganti">
 
@@ -382,11 +363,9 @@ include __DIR__ . '/partials/header.php';
 
 </section>
 
-
 <script
     defer
     src="assets/js/reset-password.js"
 ></script>
-
 
 <?php include __DIR__ . '/partials/footer.php'; ?>

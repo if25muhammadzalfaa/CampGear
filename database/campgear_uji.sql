@@ -1,5 +1,20 @@
 SET NAMES utf8mb4;
 
+CREATE TABLE IF NOT EXISTS batas_login (
+    kunci CHAR(64)
+        CHARACTER SET ascii
+        COLLATE ascii_bin
+        PRIMARY KEY,
+
+    gagal SMALLINT UNSIGNED
+        NOT NULL DEFAULT 0,
+
+    sampai BIGINT UNSIGNED
+        NOT NULL DEFAULT 0,
+
+    INDEX idx_sampai (sampai)
+) ENGINE=InnoDB;
+
 CREATE TABLE admin (
     id_admin INT AUTO_INCREMENT PRIMARY KEY,
     nama VARCHAR(100) NOT NULL,

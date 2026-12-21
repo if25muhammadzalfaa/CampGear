@@ -2,9 +2,12 @@
 
 require __DIR__ . '/partials/admin.php';
 
+header('Cache-Control: no-store');
+
 if (!empty($_SESSION['admin_id'])) {
 
-    header('Location: admin-alat.php');
+    header('Location: admin-alat.php', true, 303);
+
     exit;
 }
 
@@ -20,35 +23,45 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         cekAdmin();
 
-        $st = Database::koneksi()->prepare(
-            'SELECT
-                id_admin,
-                nama,
-                password_hash
-             FROM admin
-             WHERE email = ?'
-        );
-
-        $st->execute([
-            strtolower($email)
-        ]);
-
-        $admin = $st->fetch(PDO::FETCH_ASSOC);
+        $db = Database::koneksi();
 
         $sandi = $_POST['password'] ?? '';
 
-        if (
-            !$admin ||
-            !is_string($sandi) ||
-            !password_verify(
-                $sandi,
-                $admin['password_hash']
-            )
-        ) {
-            throw new DomainException(
-                'Email atau kata sandi salah.'
-            );
-        }
+        $pembatas = new PembatasLogin($db);
+
+        $admin = $pembatas->coba(
+            'admin',
+            $email,
+            static function ($alamat) use ($db, $sandi) {
+
+                $st = $db->prepare(
+                    'SELECT
+                        id_admin,
+                        nama,
+                        password_hash
+                     FROM admin
+                     WHERE email = ?'
+                );
+
+                $st->execute([$alamat]);
+
+                $akun = $st->fetch(PDO::FETCH_ASSOC);
+
+                if (
+                    !$akun ||
+                    !is_string($sandi) ||
+                    str_contains($sandi, "\0") ||
+                    !password_verify(
+                        $sandi,
+                        $akun['password_hash']
+                    )
+                ) {
+                    return null;
+                }
+
+                return $akun;
+            }
+        );
 
         session_regenerate_id(true);
 
@@ -75,7 +88,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     } catch (Throwable $e) {
 
-        error_log($e->getMessage());
+        error_log(
+            'CampGear login admin '
+            . get_class($e)
+        );
 
         $error = 'Gagal masuk. Silakan coba lagi.';
     }
@@ -87,7 +103,6 @@ bukaAdmin('Masuk Admin');
 
 <section class="akses">
 
-
     <div class="ilustrasi">
 
         <a class="logo" href="index.php">
@@ -95,7 +110,6 @@ bukaAdmin('Masuk Admin');
         </a>
 
     </div>
-
 
     <form method="post">
 
@@ -109,7 +123,7 @@ bukaAdmin('Masuk Admin');
             Kelola perlengkapan dan pesanan sewa.
         </p>
 
-        <?php if ($error): ?>
+        <?php if ($error !== ''): ?>
 
             <div class="alert" role="alert">
 
@@ -118,7 +132,6 @@ bukaAdmin('Masuk Admin');
             </div>
 
         <?php endif; ?>
-
 
         <label for="email">
             Email admin
@@ -129,10 +142,10 @@ bukaAdmin('Masuk Admin');
             name="email"
             type="email"
             autocomplete="username"
+            maxlength="100"
             value="<?= e($email) ?>"
             required
         >
-
 
         <label for="sandi">
             Kata sandi

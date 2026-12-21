@@ -1,6 +1,6 @@
 <?php
 
-$nomorWa = '6285212465876';
+$nomorWa = trim(envCampGear('WHATSAPP_NUMBER', ''));
 
 $halaman = basename($_SERVER['SCRIPT_NAME']);
 
