@@ -335,7 +335,23 @@ $judul = $hanyaFavorit
     ? 'Favorit saya'
     : 'Katalog';
 
+// Pilih foto dari inventaris aktif. Kategori tanpa foto tidak ditampilkan di pintasan.
+$unggulan = [];
+foreach ($semua as $barang) {
+    $namaKat = $barang->getKategori();
+    if (isset($unggulan[$namaKat])) continue;
+    $gambar = 'uploads/' . basename((string) $barang->getFoto());
+    if (is_file(__DIR__ . '/' . $gambar)) {
+        $unggulan[$namaKat] = $gambar;
+    }
+}
+$utama = array_flip(['Tenda', 'Tas & Carrier', 'Peralatan Masak']);
+$unggulan = array_slice(array_replace(array_intersect_key($utama, $unggulan), $unggulan), 0, 3, true);
+$disaring = $kategori !== '' || $hanyaFavorit || $q !== '' || $buka || $urut !== 'nama';
+
 include __DIR__ . '/partials/header.php';
+
+$chat = $nomorWa !== '6281234567890' && preg_match('/^62[0-9]{8,13}$/D', $nomorWa);
 
 ?>
 
@@ -399,14 +415,7 @@ include __DIR__ . '/partials/header.php';
         </div>
 
         <div class="banner-katalog">
-            <h1>
-                Sewa Alat Camping, Tinggal Booking
-            </h1>
-
-            <p>
-                Pilih alat, tentukan tanggal, dan cek stok
-                sebelum berangkat.
-            </p>
+            <h1 class="logo-katalog" aria-label="CampGear – Sewa Alat Camping">CampGear</h1>
         </div>
 
     </section>
@@ -424,20 +433,32 @@ include __DIR__ . '/partials/header.php';
             value="<?= e($kategori) ?>"
         >
 
-        <?php foreach (array_merge([''], $kategoriAlat) as $kat): ?>
+        <a class="pintas-hp" href="#hasil">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="m3 20 10-17m8 17L11 3M1 20h22l-4-8M8 20l4-7 4 7"/>
+            </svg>
+            Katalog
+        </a>
+        <div class="daftar-kategori" id="pilihan-hp">
+            <div class="judul-panel-hp">
+                <strong>Pilih kategori</strong>
+                <button type="button" popovertarget="pilihan-hp" popovertargetaction="hide" aria-label="Tutup kategori">×</button>
+            </div>
+            <?php foreach (array_merge([''], $kategoriAlat) as $kat): ?>
 
-            <button
-                type="submit"
-                name="pilih"
-                value="<?= e($kat) ?>"
-                aria-pressed="<?= $kat === $kategori ? 'true' : 'false' ?>"
-            >
+                <button
+                    type="submit"
+                    name="pilih"
+                    value="<?= e($kat) ?>"
+                    aria-pressed="<?= $kat === $kategori ? 'true' : 'false' ?>"
+                >
 
-                <?= $kat === '' ? 'Semua' : e($kat) ?>
+                    <?= $kat === '' ? 'Semua' : e($kat) ?>
 
-            </button>
+                </button>
 
-        <?php endforeach; ?>
+            <?php endforeach; ?>
+        </div>
 
 
         <?php if ($akun): ?>
@@ -458,7 +479,8 @@ include __DIR__ . '/partials/header.php';
 
                 <?= $hati ?>
 
-                Favorit saya
+                <span class="teks-favorit">Favorit saya</span>
+                <span class="nama-hp">Favorit</span>
 
                 <span id="jumlah-favorit">
 
@@ -477,14 +499,45 @@ include __DIR__ . '/partials/header.php';
 
                 <?= $hati ?>
 
-                Masuk untuk menyimpan favorit
+                <span class="teks-favorit">Masuk untuk menyimpan favorit</span>
+                <span class="nama-hp">Favorit</span>
 
             </a>
 
         <?php endif; ?>
 
+        <a class="pintas-hp" href="cara-sewa.php">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14M6 9l2 .3M6 13l2 .3m8-4 2-.3m-2 4.3 2-.3"/>
+            </svg>
+            Cara sewa
+        </a>
+        <a class="pintas-hp" href="syarat.php">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M9 5H5v16h14V5h-4M9 3h6v4H9ZM8 13l3 3 5-5"/>
+            </svg>
+            Syarat
+        </a>
+        <a class="pintas-hp" href="faq.php">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M21 11a9 9 0 0 1-12 8.5L3 21l1.4-5.2A9 9 0 1 1 21 11ZM9.5 9a2.5 2.5 0 1 1 4 2c-1 .7-1.5 1-1.5 2.2M12 16h.01"/>
+            </svg>
+            FAQ
+        </a>
     </div>
 
+    <?php if ($unggulan): ?>
+        <div class="unggulan-hp" role="group" aria-label="Pintasan kategori">
+            <?php foreach ($unggulan as $namaKat => $gambar): ?>
+                <button type="submit" name="pilih" value="<?= e($namaKat) ?>"
+                        aria-pressed="<?= $kategori === $namaKat ? 'true' : 'false' ?>">
+                    <strong><?= e($namaKat) ?></strong>
+                    <img src="<?= e($gambar) ?>" loading="lazy" alt="">
+                    <span>Cek alat <span aria-hidden="true">→</span></span>
+                </button>
+            <?php endforeach; ?>
+        </div>
+    <?php endif; ?>
 
     <details
         class="saring"
@@ -512,7 +565,7 @@ include __DIR__ . '/partials/header.php';
 
             </svg>
 
-            Filter harga, tanggal &amp; stok
+            <span>Filter<span class="teks-lengkap"> harga, tanggal &amp; stok</span></span>
 
         </summary>
 
@@ -599,26 +652,27 @@ include __DIR__ . '/partials/header.php';
 
     </details>
 
-    <div class="hasil-alat" id="hasil">
+    <div class="hasil-alat">
+        <div id="hasil" data-filter="<?= (int) $disaring ?>">
+            <h2>
+                <span class="judul-katalog"><?= $hanyaFavorit ? 'Favorit saya' : ($kategori !== '' ? e($kategori) : 'Koleksi sewa') ?></span>
+                <span class="jumlah-hasil">
+                    <?= $error !== ''
+                        ? 'Periksa filter'
+                        : count($daftar)
+                            . ($hanyaFavorit ? ' alat favorit' : ' alat')
+                    ?>
+                    <?= $q !== '' ? 'untuk “' . e($q) . '”' : '' ?>
+                </span>
+            </h2>
+            <a href="index.php#cari" aria-label="Reset filter">
+                Reset<span class="teks-lengkap"> filter</span>
+            </a>
 
-        <h2>
-
-            <?= $error !== ''
-                ? 'Periksa filter'
-                : count($daftar)
-                    . ($hanyaFavorit ? ' alat favorit' : ' alat')
-            ?>
-
-            <?= $q !== ''
-                ? 'untuk “' . e($q) . '”'
-                : ''
-            ?>
-
-        </h2>
-
-        <a href="index.php#cari">
-            Reset filter
-        </a>
+            <button type="button" class="pisah-hp" aria-pressed="false" hidden>
+                Per kategori
+            </button>
+        </div>
 
         <div class="urut-alat">
             <svg
@@ -723,6 +777,8 @@ include __DIR__ . '/partials/header.php';
 
     <section
         class="grid"
+        id="daftar-alat"
+        data-jumlah="<?= count($daftar) ?>"
         aria-label="Katalog alat"
     >
 
@@ -811,6 +867,7 @@ include __DIR__ . '/partials/header.php';
                     aria-haspopup="dialog"
                 >
 
+                    <span class="pita-sewa" aria-hidden="true">Sewa</span>
                     <span class="label">
 
                         <?= e($alat->getKategori()) ?>
@@ -900,18 +957,29 @@ include __DIR__ . '/partials/header.php';
                     include __DIR__ . '/partials/detail-alat.php';
                     ?>
 
+                    <?php
+                    $teksSewa = !$sisa
+                        ? 'Cek tanggal lain'
+                        : ($hari ? 'Lanjut sewa' : 'Sewa sekarang');
+                    ?>
+
                     <a
                         class="tombol"
                         href="<?= e($urlSewa) ?>"
+                        aria-label="<?= e($teksSewa . ' untuk ' . $alat->getNama()) ?>"
+                        title="<?= e($teksSewa) ?>"
                     >
-
-                        <?= !$sisa
-                            ? 'Cek tanggal lain'
-                            : ($hari
-                                ? 'Lanjut sewa'
-                                : 'Sewa sekarang')
-                        ?>
-
+                        <span><?= $teksSewa ?></span>
+                        <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24">
+                            <?php if ($sisa): ?>
+                                <path d="M2 3h3l3 13h11l3-9H6"/>
+                                <circle cx="10" cy="20" r="1.3"/>
+                                <circle cx="18" cy="20" r="1.3"/>
+                            <?php else: ?>
+                                <rect x="3" y="5" width="18" height="16" rx="3"/>
+                                <path d="M7 3v4m10-4v4M3 10h18m-12 6h6m-3-3v6"/>
+                            <?php endif; ?>
+                        </svg>
                     </a>
 
                 </div>
@@ -924,6 +992,126 @@ include __DIR__ . '/partials/header.php';
 
 <?php endif; ?>
 
+
+<nav class="menu-hp" aria-label="Navigasi katalog">
+    <button type="button" popovertarget="pilihan-hp">
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+        </svg>
+        Kategori
+    </button>
+    <a href="<?= $chat ? 'https://wa.me/' . e($nomorWa) : 'faq.php' ?>"
+       <?= $chat ? 'target="_blank" rel="noopener noreferrer"' : '' ?>>
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M21 11.5A9 9 0 0 1 8 19.6L3 21l1.3-5A9 9 0 1 1 21 11.5Z"/>
+            <path d="M9 7 8 8c-1 3 5 9 8 8l1-1-3-2-1 .8a8 8 0 0 1-3-3l.9-1Z"/>
+        </svg>
+        <?= $chat ? 'Admin' : 'Bantuan' ?>
+    </a>
+    <a href="index.php" class="beranda-hp" aria-label="Beranda CampGear" aria-current="page"></a>
+    <?php if ($akun): ?>
+        <button type="button" popovertarget="akun-hp">
+    <?php else: ?>
+        <a href="pelanggan-login.php">
+    <?php endif; ?>
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>
+        </svg>
+    <?php if ($akun): ?>
+        Akun</button>
+    <?php else: ?>
+        Masuk</a>
+    <?php endif; ?>
+    <a href="sewa.php">
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M2 3h3l3 13h11l3-9H6M14 6v6m-3-3h6"/>
+            <circle cx="10" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/>
+        </svg>
+        Sewa
+    </a>
+</nav>
+<?php if ($akun): ?>
+    <div id="akun-hp" popover>
+        <div class="judul-panel-hp">
+            <strong><?= e($navAkun['nama']) ?></strong>
+            <button type="button" popovertarget="akun-hp" popovertargetaction="hide" aria-label="Tutup akun">×</button>
+        </div>
+        <a href="profil-saya.php">Profil saya</a>
+        <a href="pesanan-saya.php">Pesanan saya</a>
+        <a href="index.php?favorit=1#hasil">Favorit saya</a>
+        <form method="post" action="pelanggan-keluar.php">
+            <input type="hidden" name="csrf" value="<?= e(tokenPelanggan()) ?>">
+            <button type="submit">Keluar</button>
+        </form>
+    </div>
+<?php endif; ?>
+
+<script>
+(() => {
+    const kecil = matchMedia('(max-width: 660px)');
+    const pilihan = document.getElementById('pilihan-hp');
+    const daftar = document.getElementById('daftar-alat');
+    const pisah = document.querySelector('.pisah-hp');
+    const akun = document.getElementById('akun-hp');
+    let urutan = null;
+
+    // Gunakan kartu yang sama agar tombol favorit dan dialog detail tetap unik.
+    function satukan() {
+        if (!urutan) return;
+        daftar.replaceChildren(...urutan);
+        daftar.classList.remove('terbagi');
+        urutan = null;
+        pisah.setAttribute('aria-pressed', 'false');
+        pisah.textContent = 'Per kategori';
+    }
+
+    function kelompokkan() {
+        urutan = [...daftar.children];
+        const kelompok = new Map();
+        for (const kartu of urutan) {
+            if (kartu.hidden) continue;
+            const nama = kartu.querySelector('.gambar-alat .label').textContent.trim();
+            if (!kelompok.has(nama)) kelompok.set(nama, []);
+            kelompok.get(nama).push(kartu);
+        }
+        daftar.classList.add('terbagi');
+        daftar.replaceChildren();
+        for (const [nama, kartu] of kelompok) {
+            const bagian = document.createElement('section');
+            const judul = document.createElement('h3');
+            judul.textContent = nama;
+            const baris = document.createElement('div');
+            baris.className = 'baris-hp';
+            baris.dataset.jumlah = kartu.length;
+            baris.append(...kartu);
+            bagian.append(judul, baris);
+            daftar.append(bagian);
+        }
+        pisah.setAttribute('aria-pressed', 'true');
+        pisah.textContent = 'Satu baris';
+    }
+
+    function sesuaikan() {
+        if (kecil.matches && 'showPopover' in pilihan) {
+            pilihan.setAttribute('popover', 'auto');
+        } else {
+            pilihan.removeAttribute('popover');
+            if (akun && 'hidePopover' in akun) akun.hidePopover();
+            satukan();
+        }
+        const kategori = new Set([...document.querySelectorAll('.kartu:not([hidden]) .gambar-alat .label')]
+            .map(label => label.textContent.trim()));
+        pisah.hidden = !kecil.matches || kategori.size < 2;
+    }
+
+    pisah.addEventListener('click', () => urutan ? satukan() : kelompokkan());
+    kecil.addEventListener('change', sesuaikan);
+    sesuaikan();
+})();
+</script>
 
 <h2 class="judul-bagian">
     Kenapa CampGear
