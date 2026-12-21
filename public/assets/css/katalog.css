@@ -668,13 +668,23 @@ details.saring {
         cursor: pointer;
     }
 
-    .katalog .kategori .pintas-hp:first-of-type { color: var(--utama); font-weight: 800; }
-    .katalog .kategori .pilih-favorit[aria-pressed="true"] { color: #a43349; }
+    .katalog .kategori .pintas-hp[aria-current="page"] {
+        color: var(--utama);
+        font-weight: 800;
+    }
+    .katalog .kategori .pilih-favorit[aria-pressed="true"] {
+        background: transparent;
+        color: #a43349;
+        font-weight: 700;
+    }
+    .katalog .pilih-favorit[aria-pressed="true"] #jumlah-favorit {
+        background: #a43349;
+    }
     .katalog .kategori .teks-favorit { display: none; }
     .katalog .kategori .nama-hp { display: inline; }
     .katalog #jumlah-favorit {
         position: absolute;
-        left: 55%;
+        left: calc(50% + 8px);
         top: 4px;
         background: var(--utama);
         color: #fff;

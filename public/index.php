@@ -433,7 +433,7 @@ $chat = $nomorWa !== '6281234567890' && preg_match('/^62[0-9]{8,13}$/D', $nomorW
             value="<?= e($kategori) ?>"
         >
 
-        <a class="pintas-hp" href="#hasil">
+        <a class="pintas-hp" href="index.php#hasil"<?= $hanyaFavorit ? '' : ' aria-current="page"' ?>>
             <svg aria-hidden="true" viewBox="0 0 24 24">
                 <path d="m3 20 10-17m8 17L11 3M1 20h22l-4-8M8 20l4-7 4 7"/>
             </svg>
