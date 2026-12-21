@@ -1,6 +1,150 @@
 {
-    "versi": 1,
+    "versi": 2,
+    "revisi": 1,
     "barang": [
+        {
+            "id_hosting": 1,
+            "nama_alat": "Tenda Dome 4 Orang",
+            "kategori": "Tenda",
+            "deskripsi": null,
+            "harga_per_hari": 60000,
+            "stok_total": 5,
+            "foto": "412477f8a13a120e.jpg",
+            "sha256": "9a519d2f26603ef151dd681ef2fa0c85e316be715d85e30b09a9a3edf4c50f45",
+            "aktif": 1,
+            "foto_awal": "412477f8a13a120e.jpg",
+            "hash_awal": "5f5fd9ab7df91b00bafccbd452411ad944120ec76a53c574cc4e27fc387fc0d9"
+        },
+        {
+            "id_hosting": 2,
+            "nama_alat": "Tenda Dome 2 Orang",
+            "kategori": "Tenda",
+            "deskripsi": null,
+            "harga_per_hari": 40000,
+            "stok_total": 6,
+            "foto": "2bcefeb5d0a98230.jpg",
+            "sha256": "41924852b6576583b8525bf37cdd1f750de61534ef22763b559ae04e5266b69d",
+            "aktif": 1,
+            "foto_awal": "2bcefeb5d0a98230.jpg",
+            "hash_awal": "80e003058ab561320b1193bfa9d0a05813b7d054583e7990eb3e1b5a52b7ff7c"
+        },
+        {
+            "id_hosting": 3,
+            "nama_alat": "Carrier 60L",
+            "kategori": "Tas & Carrier",
+            "deskripsi": null,
+            "harga_per_hari": 35000,
+            "stok_total": 8,
+            "foto": "6042076e95692775.jpg",
+            "sha256": "74aab2320d35b9f5eb8d63bfa920b50d80b03bde5db26513f5d9644f643b1c42",
+            "aktif": 1,
+            "foto_awal": "6042076e95692775.jpg",
+            "hash_awal": "468c0118ca1cfe88b7e9345840a55121cb8e34e7a6b8ba7ada5f9e59b55be406"
+        },
+        {
+            "id_hosting": 4,
+            "nama_alat": "Sleeping Bag",
+            "kategori": "Perlengkapan Tidur",
+            "deskripsi": null,
+            "harga_per_hari": 15000,
+            "stok_total": 12,
+            "foto": "96102851a4e59a89.jpg",
+            "sha256": "42dba05ee8ebe33247303ece11e3dbcc5074efb37879dd2c845bb8d1c1a4962d",
+            "aktif": 1,
+            "foto_awal": "96102851a4e59a89.jpg",
+            "hash_awal": "f42ad8e77dacd8b8f0a3ed7156c9cef6f64d9f80cf910037ddc6fb6a8a17f277"
+        },
+        {
+            "id_hosting": 5,
+            "nama_alat": "Matras Gulung",
+            "kategori": "Perlengkapan Tidur",
+            "deskripsi": null,
+            "harga_per_hari": 8000,
+            "stok_total": 15,
+            "foto": "ac4e70a611e9d068.jpg",
+            "sha256": "55fb8c41f3551f52a65dd68f6e635d9c93454ba3e7126da6ba1ed3ad449dc602",
+            "aktif": 1,
+            "foto_awal": "ac4e70a611e9d068.jpg",
+            "hash_awal": "2174229532c84446996a166f837157cdd803d3abb206be098c5efa94d5c81172"
+        },
+        {
+            "id_hosting": 6,
+            "nama_alat": "Kompor Portable",
+            "kategori": "Peralatan Masak",
+            "deskripsi": null,
+            "harga_per_hari": 15000,
+            "stok_total": 7,
+            "foto": "eb6af2094ab5ae81.jpg",
+            "sha256": "1fd2c9b5bbb6fdb52ee2056965ad4154e40de47b6108a608af93e9cbae164893",
+            "aktif": 1,
+            "foto_awal": "eb6af2094ab5ae81.jpg",
+            "hash_awal": "1b8e989111d2bd434645c72b6904bc20f53842ed4bc8f5b4d44684d896917684"
+        },
+        {
+            "id_hosting": 7,
+            "nama_alat": "Nesting Set",
+            "kategori": "Peralatan Masak",
+            "deskripsi": null,
+            "harga_per_hari": 10000,
+            "stok_total": 9,
+            "foto": "097c152dc58101da.jpg",
+            "sha256": "12f9ab0d35a52a7632688153e4a53cd7238f6fe2b0b1c8cedcd6e91c6f1f71e8",
+            "aktif": 1,
+            "foto_awal": "097c152dc58101da.jpg",
+            "hash_awal": "104a485a7a7eef42e58f8ef1fd9e654c61700c7a954b626072ff594d0907496c"
+        },
+        {
+            "id_hosting": 8,
+            "nama_alat": "Headlamp",
+            "kategori": "Penerangan",
+            "deskripsi": "Lampu kepala untuk menerangi jalan atau mencari barang di dalam tenda. Kedua tangan tetap bebas saat digunakan.",
+            "harga_per_hari": 10000,
+            "stok_total": 10,
+            "foto": "ff5ba4d820a39c3f.jpg",
+            "sha256": "5d9c18b3b1828eac0a479e0db14def9d39e3ba19e3d2139f691d04c60a987f38",
+            "aktif": 1,
+            "foto_awal": "ff5ba4d820a39c3f.jpg",
+            "hash_awal": "cb1bdee328d00f8c4c5e3142305a7f068e36f24afe9639821a0b656eea577691"
+        },
+        {
+            "id_hosting": 9,
+            "nama_alat": "Lampu Tenda LED",
+            "kategori": "Penerangan",
+            "deskripsi": null,
+            "harga_per_hari": 8000,
+            "stok_total": 10,
+            "foto": "a359d5ed73e9f2fb.jpg",
+            "sha256": "b1ca2db9fbd314ab0d13b14d291e8ca9b241b33bd86414c95fa678bff6f11684",
+            "aktif": 1,
+            "foto_awal": "a359d5ed73e9f2fb.jpg",
+            "hash_awal": "5d53d505333a7276de7759ea41d04446b91015466f2cc6cbafeb87e3da7981cb"
+        },
+        {
+            "id_hosting": 11,
+            "nama_alat": "Flysheet",
+            "kategori": "Tenda",
+            "deskripsi": "",
+            "harga_per_hari": 10000,
+            "stok_total": 10,
+            "foto": "4ce98017372fbd1c.jpg",
+            "sha256": "223e89f03973203eb89c1da86199fe5f46086d535c167d8c3e9d32bec4c2acb6",
+            "aktif": 1,
+            "foto_awal": "4ce98017372fbd1c.jpg",
+            "hash_awal": "d0e4fd67c828789c94675fd828282dca6b3067d1bc4dfc10fa8338fb540bc755"
+        },
+        {
+            "id_hosting": 12,
+            "nama_alat": "Carrier 45L",
+            "kategori": "Tas & Carrier",
+            "deskripsi": "Cocok untuk 2-3 hari",
+            "harga_per_hari": 30000,
+            "stok_total": 6,
+            "foto": "c98ebf7a273e2275.jpg",
+            "sha256": "17ac0fb03f53732c2475ab0e3af82a84c0d49dad0741ab9b5aa023f84aabdaa3",
+            "aktif": 1,
+            "foto_awal": "c98ebf7a273e2275.jpg",
+            "hash_awal": "aa0f1dd6f4f9150ec8970d78fa6f02328c9e6251a89eb8c3de3276fe3df3df65"
+        },
         {
             "id_hosting": 13,
             "nama_alat": "Kursi Outdoor",
@@ -9,7 +153,10 @@
             "harga_per_hari": 10000,
             "stok_total": 15,
             "foto": "b83d5c8a4c87a435.jpg",
-            "sha256": "753bf3327f68e8fb6e706a2c150e84d426009f075e17046de6f893787c5727be"
+            "sha256": "753bf3327f68e8fb6e706a2c150e84d426009f075e17046de6f893787c5727be",
+            "aktif": 1,
+            "foto_awal": "b83d5c8a4c87a435.jpg",
+            "hash_awal": "f964699259352850bd42847cda40e74ee20eaf3c977ff07864ae1e165b8e7135"
         }
     ]
 }
