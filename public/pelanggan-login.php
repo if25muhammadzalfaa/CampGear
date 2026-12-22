@@ -312,7 +312,7 @@ include __DIR__ . '/partials/header.php';
 
             <small id="petunjuk-sandi">
 
-                Minimal 8 karakter, maksimal 72 byte.
+                Minimal 8 karakter.
 
             </small>
 
