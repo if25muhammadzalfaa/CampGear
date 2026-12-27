@@ -1,6 +1,6 @@
 {
     "versi": 2,
-    "revisi": 11,
+    "revisi": 12,
     "barang": [
         {
             "id_hosting": 1,
@@ -85,8 +85,8 @@
             "nama_alat": "Nesting Set",
             "kategori": "Peralatan Masak",
             "deskripsi": null,
-            "harga_per_hari": 10000,
-            "stok_total": 9,
+            "harga_per_hari": 15000,
+            "stok_total": 6,
             "foto": "097c152dc58101da.jpg",
             "sha256": "12f9ab0d35a52a7632688153e4a53cd7238f6fe2b0b1c8cedcd6e91c6f1f71e8",
             "aktif": 1,

@@ -312,7 +312,7 @@ INSERT INTO alat (id_alat, id_kategori, nama_alat, deskripsi, foto, harga_per_ha
     (4, 3, 'Sleeping Bag', NULL, '96102851a4e59a89.jpg', 15000, 12, 1),
     (5, 3, 'Matras Gulung', NULL, 'ac4e70a611e9d068.jpg', 8000, 15, 1),
     (6, 4, 'Kompor Portable', NULL, 'eb6af2094ab5ae81.jpg', 15000, 7, 1),
-    (7, 4, 'Nesting Set', NULL, '097c152dc58101da.jpg', 10000, 9, 1),
+    (7, 4, 'Nesting Set', NULL, '097c152dc58101da.jpg', 15000, 6, 1),
     (8, 5, 'Headlamp', 'Lampu kepala untuk menerangi jalan atau mencari barang di dalam tenda. Kedua tangan tetap bebas saat digunakan.', 'ff5ba4d820a39c3f.jpg', 10000, 10, 1),
     (9, 5, 'Lampu Tenda LED', NULL, 'a359d5ed73e9f2fb.jpg', 8000, 10, 1),
     (11, 1, 'Flysheet', '', '4ce98017372fbd1c.jpg', 10000, 10, 1),
