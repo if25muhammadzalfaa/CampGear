@@ -1,6 +1,6 @@
 {
     "versi": 2,
-    "revisi": 3,
+    "revisi": 4,
     "barang": [
         {
             "id_hosting": 1,
@@ -8,7 +8,7 @@
             "kategori": "Tenda",
             "deskripsi": null,
             "harga_per_hari": 60000,
-            "stok_total": 5,
+            "stok_total": 6,
             "foto": "412477f8a13a120e.jpg",
             "sha256": "9a519d2f26603ef151dd681ef2fa0c85e316be715d85e30b09a9a3edf4c50f45",
             "aktif": 1,
