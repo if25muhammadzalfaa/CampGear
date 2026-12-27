@@ -1,6 +1,6 @@
 {
     "versi": 2,
-    "revisi": 17,
+    "revisi": 18,
     "barang": [
         {
             "id_hosting": 1,
@@ -232,7 +232,7 @@
             "stok_total": 7,
             "foto": null,
             "sha256": null,
-            "aktif": 1,
+            "aktif": 0,
             "foto_awal": null,
             "hash_awal": "56490207d7917a4e7d95da3e128b55941755b4479ca504faf437e0054850026a"
         },
