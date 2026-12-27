@@ -1,6 +1,6 @@
 {
     "versi": 2,
-    "revisi": 16,
+    "revisi": 17,
     "barang": [
         {
             "id_hosting": 1,
@@ -235,6 +235,19 @@
             "aktif": 1,
             "foto_awal": null,
             "hash_awal": "56490207d7917a4e7d95da3e128b55941755b4479ca504faf437e0054850026a"
+        },
+        {
+            "id_hosting": 20,
+            "nama_alat": "jaket termal",
+            "kategori": "Perlengkapan Tidur",
+            "deskripsi": "",
+            "harga_per_hari": 15000,
+            "stok_total": 8,
+            "foto": null,
+            "sha256": null,
+            "aktif": 1,
+            "foto_awal": null,
+            "hash_awal": "e01612ebef6f1926dd70fd3c4f9a111ab0efc510b9ec4060df5079b6b9548ee7"
         }
     ]
 }
