@@ -1,6 +1,6 @@
 {
     "versi": 2,
-    "revisi": 13,
+    "revisi": 14,
     "barang": [
         {
             "id_hosting": 1,
@@ -222,6 +222,19 @@
             "aktif": 1,
             "foto_awal": null,
             "hash_awal": "6702317a7c7e933aff8cf535e82a9ac5222816b27f2085ac1836299295126143"
+        },
+        {
+            "id_hosting": 19,
+            "nama_alat": "kompor portable",
+            "kategori": "Peralatan Masak",
+            "deskripsi": "",
+            "harga_per_hari": 8000,
+            "stok_total": 7,
+            "foto": null,
+            "sha256": null,
+            "aktif": 1,
+            "foto_awal": null,
+            "hash_awal": "56490207d7917a4e7d95da3e128b55941755b4479ca504faf437e0054850026a"
         }
     ]
 }
