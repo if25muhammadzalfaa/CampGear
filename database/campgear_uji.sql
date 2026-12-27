@@ -308,7 +308,7 @@ INSERT INTO kategori (id_kategori, nama_kategori) VALUES
 INSERT INTO alat (id_alat, id_kategori, nama_alat, deskripsi, foto, harga_per_hari, stok_total, aktif) VALUES
     (1, 1, 'Tenda Dome 4 Orang', NULL, '412477f8a13a120e.jpg', 60000, 6, 1),
     (2, 1, 'Tenda Dome 2 Orang', NULL, '2bcefeb5d0a98230.jpg', 40000, 6, 1),
-    (3, 2, 'Carrier 60L', NULL, '6042076e95692775.jpg', 35000, 8, 1),
+    (3, 2, 'Carrier 60L', NULL, '6042076e95692775.jpg', 80000, 5, 1),
     (4, 3, 'Sleeping Bag', NULL, '96102851a4e59a89.jpg', 15000, 12, 1),
     (5, 3, 'Matras Gulung', NULL, 'ac4e70a611e9d068.jpg', 8000, 15, 1),
     (6, 4, 'Kompor Portable', NULL, 'eb6af2094ab5ae81.jpg', 15000, 7, 1),

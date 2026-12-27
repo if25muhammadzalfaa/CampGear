@@ -1,6 +1,6 @@
 {
     "versi": 2,
-    "revisi": 7,
+    "revisi": 8,
     "barang": [
         {
             "id_hosting": 1,
@@ -33,8 +33,8 @@
             "nama_alat": "Carrier 60L",
             "kategori": "Tas & Carrier",
             "deskripsi": null,
-            "harga_per_hari": 35000,
-            "stok_total": 8,
+            "harga_per_hari": 80000,
+            "stok_total": 5,
             "foto": "6042076e95692775.jpg",
             "sha256": "74aab2320d35b9f5eb8d63bfa920b50d80b03bde5db26513f5d9644f643b1c42",
             "aktif": 1,
