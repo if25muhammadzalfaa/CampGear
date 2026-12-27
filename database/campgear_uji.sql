@@ -321,7 +321,8 @@ INSERT INTO alat (id_alat, id_kategori, nama_alat, deskripsi, foto, harga_per_ha
     (14, 3, 'manset', 'membantu menghatkan badan saat tidur', NULL, 20000, 6, 0),
     (15, 3, 'manset', 'membantu menghatkan badan saat tidur', NULL, 20000, 6, 0),
     (16, 3, 'manset', 'membantu menghatkan badan saat tidur', NULL, 20000, 6, 1),
-    (17, 3, 'thermal jacket', 'membantu menghangatkan badan', NULL, 20000, 6, 1);
+    (17, 3, 'thermal jacket', 'membantu menghangatkan badan', NULL, 20000, 6, 1),
+    (18, 4, 'kompor portable', '', NULL, 9500, 5, 1);
 -- CAMPGEAR KATALOG 2 SELESAI
 
 
