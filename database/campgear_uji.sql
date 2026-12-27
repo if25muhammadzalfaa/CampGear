@@ -318,7 +318,8 @@ INSERT INTO alat (id_alat, id_kategori, nama_alat, deskripsi, foto, harga_per_ha
     (11, 1, 'Flysheet', '', '4ce98017372fbd1c.jpg', 10000, 10, 1),
     (12, 2, 'Carrier 45L', 'Cocok untuk 2-3 hari', 'c98ebf7a273e2275.jpg', 30000, 6, 1),
     (13, 1, 'Kursi Outdoor', 'Untuk bersantai sambil melihat pemandangan', 'b83d5c8a4c87a435.jpg', 10000, 15, 1),
-    (14, 3, 'manset', 'membantu menghatkan badan saat tidur', NULL, 20000, 6, 1);
+    (14, 3, 'manset', 'membantu menghatkan badan saat tidur', NULL, 20000, 6, 1),
+    (15, 3, 'manset', 'membantu menghatkan badan saat tidur', NULL, 20000, 6, 1);
 -- CAMPGEAR KATALOG 2 SELESAI
 
 

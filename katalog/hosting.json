@@ -1,6 +1,6 @@
 {
     "versi": 2,
-    "revisi": 5,
+    "revisi": 6,
     "barang": [
         {
             "id_hosting": 1,
@@ -160,6 +160,19 @@
         },
         {
             "id_hosting": 14,
+            "nama_alat": "manset",
+            "kategori": "Perlengkapan Tidur",
+            "deskripsi": "membantu menghatkan badan saat tidur",
+            "harga_per_hari": 20000,
+            "stok_total": 6,
+            "foto": null,
+            "sha256": null,
+            "aktif": 1,
+            "foto_awal": null,
+            "hash_awal": "4d475376b936f83c0b9a539873a55b3b3380f0decce05a2cc4b1a596f1af95a1"
+        },
+        {
+            "id_hosting": 15,
             "nama_alat": "manset",
             "kategori": "Perlengkapan Tidur",
             "deskripsi": "membantu menghatkan badan saat tidur",
