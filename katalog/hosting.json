@@ -1,6 +1,6 @@
 {
     "versi": 2,
-    "revisi": 20,
+    "revisi": 21,
     "barang": [
         {
             "id_hosting": 1,
@@ -191,8 +191,8 @@
             "deskripsi": "membantu menghatkan badan saat tidur",
             "harga_per_hari": 20000,
             "stok_total": 6,
-            "foto": null,
-            "sha256": null,
+            "foto": "d5892edb613a90aa.jpg",
+            "sha256": "8d0be650d3a419a752c35742fc636df1e0c2e2a1b8cd6e28d3cebd41349b2976",
             "aktif": 1,
             "foto_awal": null,
             "hash_awal": "4d475376b936f83c0b9a539873a55b3b3380f0decce05a2cc4b1a596f1af95a1"
