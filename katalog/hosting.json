@@ -1,6 +1,6 @@
 {
     "versi": 2,
-    "revisi": 19,
+    "revisi": 20,
     "barang": [
         {
             "id_hosting": 1,
@@ -243,8 +243,8 @@
             "deskripsi": "",
             "harga_per_hari": 15000,
             "stok_total": 8,
-            "foto": "419e7d2906760940.jpg",
-            "sha256": "3869056189eeaa943646c2b0a692a6d7a2cac365db44436dc322c9a9d25e5b90",
+            "foto": "e210c6ea5d56e5d1.jpg",
+            "sha256": "8d0be650d3a419a752c35742fc636df1e0c2e2a1b8cd6e28d3cebd41349b2976",
             "aktif": 1,
             "foto_awal": null,
             "hash_awal": "e01612ebef6f1926dd70fd3c4f9a111ab0efc510b9ec4060df5079b6b9548ee7"
