@@ -326,7 +326,7 @@ INSERT INTO alat (id_alat, id_kategori, nama_alat, deskripsi, foto, harga_per_ha
     (18, 4, 'kompor portable', '', NULL, 9500, 5, 0),
     (19, 4, 'kompor portable', '', NULL, 8000, 7, 0),
     (20, 3, 'jaket termal', '', 'e210c6ea5d56e5d1.jpg', 15000, 8, 1),
-    (21, 6, 'sepatu', '', '252704027b503dc8.jpg', 15000, 30, 1);
+    (21, 6, 'sepatu', '', '252704027b503dc8.jpg', 15000, 25, 1);
 -- CAMPGEAR KATALOG 2 SELESAI
 
 

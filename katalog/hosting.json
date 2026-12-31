@@ -1,6 +1,6 @@
 {
     "versi": 2,
-    "revisi": 23,
+    "revisi": 24,
     "barang": [
         {
             "id_hosting": 1,
@@ -255,7 +255,7 @@
             "kategori": "Alas Kaki",
             "deskripsi": "",
             "harga_per_hari": 15000,
-            "stok_total": 30,
+            "stok_total": 25,
             "foto": "252704027b503dc8.jpg",
             "sha256": "7b56da48a25909602eb9b898413528be15f02d5c544849de90fb5330f9bd40e1",
             "aktif": 1,
