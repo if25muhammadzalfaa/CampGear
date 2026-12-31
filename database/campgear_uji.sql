@@ -303,7 +303,8 @@ INSERT INTO kategori (id_kategori, nama_kategori) VALUES
     (2, CONVERT(X'54617320262043617272696572' USING utf8mb4)),
     (3, 'Perlengkapan Tidur'),
     (4, 'Peralatan Masak'),
-    (5, 'Penerangan');
+    (5, 'Penerangan'),
+    (6, 'Alas Kaki');
 
 INSERT INTO alat (id_alat, id_kategori, nama_alat, deskripsi, foto, harga_per_hari, stok_total, aktif) VALUES
     (1, 1, 'Tenda Dome 4 Orang', NULL, '412477f8a13a120e.jpg', 60000, 6, 1),
@@ -324,7 +325,8 @@ INSERT INTO alat (id_alat, id_kategori, nama_alat, deskripsi, foto, harga_per_ha
     (17, 3, 'thermal jacket', 'membantu menghangatkan badan', NULL, 20000, 6, 0),
     (18, 4, 'kompor portable', '', NULL, 9500, 5, 0),
     (19, 4, 'kompor portable', '', NULL, 8000, 7, 0),
-    (20, 3, 'jaket termal', '', 'e210c6ea5d56e5d1.jpg', 15000, 8, 1);
+    (20, 3, 'jaket termal', '', 'e210c6ea5d56e5d1.jpg', 15000, 8, 1),
+    (21, 6, 'sepatu', '', '252704027b503dc8.jpg', 15000, 30, 1);
 -- CAMPGEAR KATALOG 2 SELESAI
 
 

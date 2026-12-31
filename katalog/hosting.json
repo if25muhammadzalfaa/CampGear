@@ -1,6 +1,6 @@
 {
     "versi": 2,
-    "revisi": 22,
+    "revisi": 23,
     "barang": [
         {
             "id_hosting": 1,
@@ -248,6 +248,19 @@
             "aktif": 1,
             "foto_awal": null,
             "hash_awal": "e01612ebef6f1926dd70fd3c4f9a111ab0efc510b9ec4060df5079b6b9548ee7"
+        },
+        {
+            "id_hosting": 21,
+            "nama_alat": "sepatu",
+            "kategori": "Alas Kaki",
+            "deskripsi": "",
+            "harga_per_hari": 15000,
+            "stok_total": 30,
+            "foto": "252704027b503dc8.jpg",
+            "sha256": "7b56da48a25909602eb9b898413528be15f02d5c544849de90fb5330f9bd40e1",
+            "aktif": 1,
+            "foto_awal": "252704027b503dc8.jpg",
+            "hash_awal": "7c163ef447fee873f2c5811bd190f2beaaa28d4d29026d8ecdfd0db0a740e206"
         }
     ]
 }
