@@ -1,6 +1,6 @@
 {
     "versi": 2,
-    "revisi": 36,
+    "revisi": 37,
     "barang": [
         {
             "id_hosting": 1,
@@ -290,6 +290,19 @@
         },
         {
             "id_hosting": 24,
+            "nama_alat": "trakingpool",
+            "kategori": "Tas & Carrier",
+            "deskripsi": "",
+            "harga_per_hari": 15000,
+            "stok_total": 5,
+            "foto": null,
+            "sha256": null,
+            "aktif": 1,
+            "foto_awal": null,
+            "hash_awal": "a36dc63666b924215db38013f61133236c07ebd3c4b8f9f73f85ae9dd795f36d"
+        },
+        {
+            "id_hosting": 25,
             "nama_alat": "trakingpool",
             "kategori": "Tas & Carrier",
             "deskripsi": "",
