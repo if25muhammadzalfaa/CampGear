@@ -1,6 +1,6 @@
 {
     "versi": 2,
-    "revisi": 28,
+    "revisi": 29,
     "barang": [
         {
             "id_hosting": 1,
@@ -267,8 +267,8 @@
             "nama_alat": "tenda 6 orang",
             "kategori": "Tenda",
             "deskripsi": "",
-            "harga_per_hari": 55000,
-            "stok_total": 3,
+            "harga_per_hari": 50000,
+            "stok_total": 4,
             "foto": null,
             "sha256": null,
             "aktif": 1,
