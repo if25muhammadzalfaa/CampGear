@@ -321,12 +321,13 @@ INSERT INTO alat (id_alat, id_kategori, nama_alat, deskripsi, foto, harga_per_ha
     (13, 1, 'Kursi Outdoor', 'Untuk bersantai sambil melihat pemandangan', 'b83d5c8a4c87a435.jpg', 10000, 15, 1),
     (14, 3, 'manset', 'membantu menghatkan badan saat tidur', NULL, 20000, 6, 0),
     (15, 3, 'manset', 'membantu menghatkan badan saat tidur', NULL, 20000, 6, 0),
-    (16, 3, 'manset', 'membantu menghatkan badan saat tidur', '2831cbcbe9e95676.jpg', 20000, 6, 0),
+    (16, 3, 'manset', 'membantu menghatkan badan saat tidur', '2831cbcbe9e95676.jpg', 20000, 6, 1),
     (17, 3, 'thermal jacket', 'membantu menghangatkan badan', NULL, 20000, 6, 0),
     (18, 4, 'kompor portable', '', NULL, 9500, 5, 0),
     (19, 4, 'kompor portable', '', NULL, 8000, 7, 0),
     (20, 3, 'jaket termal', '', 'e210c6ea5d56e5d1.jpg', 15000, 8, 1),
-    (21, 6, 'sepatu', '', '252704027b503dc8.jpg', 15000, 25, 1);
+    (21, 6, 'sepatu', '', '252704027b503dc8.jpg', 15000, 25, 1),
+    (22, 1, 'tenda 6 orang', '', NULL, 55000, 3, 1);
 -- CAMPGEAR KATALOG 2 SELESAI
 
 

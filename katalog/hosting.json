@@ -1,6 +1,6 @@
 {
     "versi": 2,
-    "revisi": 27,
+    "revisi": 28,
     "barang": [
         {
             "id_hosting": 1,
@@ -193,7 +193,7 @@
             "stok_total": 6,
             "foto": "2831cbcbe9e95676.jpg",
             "sha256": "892c594805b97ad9f94c518b804077159a0da73681b54e942c2e4a762e0b453e",
-            "aktif": 0,
+            "aktif": 1,
             "foto_awal": null,
             "hash_awal": "4d475376b936f83c0b9a539873a55b3b3380f0decce05a2cc4b1a596f1af95a1"
         },
@@ -261,6 +261,19 @@
             "aktif": 1,
             "foto_awal": "252704027b503dc8.jpg",
             "hash_awal": "7c163ef447fee873f2c5811bd190f2beaaa28d4d29026d8ecdfd0db0a740e206"
+        },
+        {
+            "id_hosting": 22,
+            "nama_alat": "tenda 6 orang",
+            "kategori": "Tenda",
+            "deskripsi": "",
+            "harga_per_hari": 55000,
+            "stok_total": 3,
+            "foto": null,
+            "sha256": null,
+            "aktif": 1,
+            "foto_awal": null,
+            "hash_awal": "5063a7322480fbc102b5dd2e5f64eae71e4f76176a6901e87ad782abbf0f89c4"
         }
     ]
 }
