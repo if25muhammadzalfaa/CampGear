@@ -330,7 +330,8 @@ INSERT INTO alat (id_alat, id_kategori, nama_alat, deskripsi, foto, harga_per_ha
     (22, 1, 'tenda 6 orang', '', NULL, 50000, 4, 1),
     (23, 2, 'trakingpool', '', NULL, 55000, 4, 0),
     (24, 2, 'trakingpool', '', NULL, 15000, 5, 1),
-    (25, 2, 'trakingpool', '', NULL, 15000, 5, 1);
+    (25, 2, 'trakingpool', '', NULL, 15000, 5, 1),
+    (26, 2, 'trakingpool', '', NULL, 20000, 6, 1);
 -- CAMPGEAR KATALOG 2 SELESAI
 
 
